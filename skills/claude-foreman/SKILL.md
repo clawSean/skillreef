@@ -1,266 +1,149 @@
 ---
 name: "claude-foreman"
-description: "Delegate work to Claude CLI with profiles, artifacts, and approval-safe execution."
+description: "Delegate bounded consultation, planning, implementation, or review work to Claude with native OpenClaw auth or the direct CLI fallback."
 ---
 
 # Claude Foreman
 
-Delegate bounded work packets to Claude CLI while the main agent keeps ownership
-of the conversation, memory, project state, and user intent. You orchestrate:
-decide what to delegate, choose a permission profile, review the result, and
-report back. Claude CLI executes the packet in isolation.
-
-Claude Foreman is not a replacement model route. It is a repeatable dispatch
-harness around Claude CLI and ACPX: permission profiles, cost logging, git-safe
-review flow, and final-summary discipline.
+Delegate bounded work while the main agent keeps the conversation, memory,
+project state, and final decision. Foreman is an execution harness, not a
+replacement model route.
 
 ## Default Stance
 
-Use Claude Foreman generously when it would improve judgment, coverage, or
-parallelism. If you are already considering Foreman, bias toward using it.
+Use Foreman when an independent Claude perspective improves judgment, coverage,
+or separation of implementation from orchestration. Keep one-line fixes and
+tiny lookups native.
 
-Be generous across:
+- Ordinary consultation: use `consult`.
+- Substantive planning, review, or editing: default to Opus/max.
+- Multiple lanes are useful only when they have distinct angles.
+- Never silently downgrade user-requested Foreman work to Haiku or fast mode.
 
-- **Frequency:** use it for more than only huge refactors. It is also useful for
-  reviews, option generation, architecture checks, and sanity passes.
-- **Concurrency:** run multiple lanes when independent perspectives would help,
-  especially product vs. architecture vs. red-team reviews.
-- **Model quality:** default to Opus for substantive planning/review/editing.
-  Use lighter models only when cost/speed clearly matters more than depth.
-- **Thinking mode:** use high/max thinking for complex, ambiguous, or
-  user-requested Foreman work.
-- **Separation:** let Foreman inspect or reason in isolation while the main agent
-  keeps user context, orchestration, and final decisions.
+When used inside Ralph Wiggum, Foreman executes one heavy slice. Ralph still owns
+iteration, verification, and completion.
 
-When the reviewer explicitly asks to use Foreman, default to the best available Claude
-model and typically the highest thinking/effort mode. Do not choose fast mode or
-Haiku for a user-requested Foreman run unless the reviewer explicitly asks for a cheap or
-fast pass.
+## Consultation Lane
 
-## Use It When
+Use `consult` for second opinions, option checks, architecture gut checks, and
+evidence-bounded reviews. It defaults to Sonnet/high, six turns, evidence-first
+prompting, and synthesis by turn four. It keeps the broad tool surface; speed
+must not come from capability removal.
 
-- A second opinion or review pass would improve confidence.
-- A task benefits from two or more independent perspectives.
-- Codebase or workspace exploration will take several tool calls.
-- The work touches multiple files, more than roughly 50 lines, or shared behavior.
-- The task needs architecture analysis, code review, red-team pressure, or product
-  critique.
-- The main agent should remain responsive while heavier work runs off-thread.
-- You want implementation or review separated from orchestration.
+The default route is a hidden, isolated native OpenClaw child on an available
+`anthropic/*` Claude model. OpenClaw owns account order, failover, and protected
+credential forwarding. Keep the caller's tool-policy ceiling and provide the
+exact evidence packet plus target directory. Use Opus/max for genuinely deep
+consultations.
 
-Keep work native for one-line fixes, tiny lookups, and simple answers that do not
-benefit from isolated Claude judgment.
+If native dispatch is unavailable, use the direct fallback:
 
-## Optional: As a Ralph Executor
+```bash
+exec scripts/dispatch.sh consult /path/to/target \
+  "Assess this evidence packet and recommend the next action."
+```
 
-Claude Foreman can execute a single heavy slice inside a Ralph Wiggum loop.
+The direct fallback retains ambient Claude login, env-backed profiles, and the
+existing custom router. Do not remove those paths. Read
+[consult and auth routing](references/consult-and-auth.md) before changing or
+testing either route.
 
-- Ralph owns iteration, state, verification, and what counts as done.
-- Foreman executes the selected slice with the narrowest useful profile.
-- Offer this pairing when the user asks for Ralph/Foreman and the task fits
-  small-loop iteration but one slice is too large for inline work.
-- Return compact evidence back to the Ralph loop: files changed, diff summary,
-  checks run, pass/fail, and blockers.
-- Do not let Foreman silently expand into an open-ended loop. If more iteration
-  is needed, hand control back to Ralph.
-
-## Profiles
-
-Five execution profiles control what Claude CLI can do:
+## Direct CLI Profiles
 
 | Profile | Use For |
 |---|---|
-| `plan` | Analysis, architecture, planning, template suggestions, read-only local work |
-| `implement` | Code edits, file creation, refactors |
-| `review` | Code audit, PR review, quality checks, or planning that needs public URL fetches |
-| `wide-open` | Root-safe, noninteractive broad-access mode using allowlists instead of bypass |
-| `claws-out` | Full-access bypass mode for trusted/sandboxed non-root environments only |
+| `consult` | Fast evidence-bounded consultation with broad capabilities |
+| `plan` | Read-only local analysis and architecture |
+| `implement` | Code edits, file creation, and refactors |
+| `review` | Read-only audit or planning with public URL fetches |
+| `wide-open` | Root-safe broad access through allowlists |
+| `claws-out` | Full bypass in trusted non-root environments only |
 
-`plan` is read-only but has no web-fetch tools. Use `review` when the prompt
-includes public docs or URLs that Claude should fetch. Use `implement` for edits.
-On Linux hosts running as root, `claws-out` is blocked by Claude; use
-`wide-open` or `implement` instead.
+`plan` has no web fetch. Use `review` for public URLs, `implement` for edits,
+and `wide-open` instead of `claws-out` when running as Linux root.
 
-## Model And Effort Defaults
+## Models And Effort
 
-- Default model is `opus` across profiles. The dispatcher resolves `opus` to
-  `claude-opus-5-5`, `sonnet` to `claude-sonnet-5-5`, `haiku` to
-  `claude-haiku-5-5`, and `fable` to `claude-fable-5-2`; explicit version IDs
-  remain pinned. These mappings do not depend on the installed CLI's defaults.
-- For user-requested Foreman work, pass `--model opus --effort max` unless there
-  is a specific reason not to.
-- Use `--model sonnet` only as an explicit lighter-cost escape hatch for routine,
-  low-risk dispatches.
-- Fable (`fable` / `claude-fable-5-2`) is known to this harness but is not a
-  default or standing recommendation. The unaliased `claude-fable-5` route is
-  retained only for explicit compatibility testing. Consider suggesting Fable
-  5.2 to the reviewer only for token-efficient, important tasks such as architecture
-  plans, high-stakes reviews, or compact strategic planning; get approval before
-  dispatching it.
-- Do not use Haiku/fast mode for Foreman unless the user explicitly asks for a
-  fast/cheap pass.
-- If multiple independent lanes help, run them concurrently and keep prompts
-  sharply scoped.
+- Direct profiles default to `opus`, except `consult` (`sonnet`, high effort).
+- Aliases resolve to pinned current IDs: `opus` → `claude-opus-5-5`, `sonnet` →
+  `claude-sonnet-5-5`, `haiku` → `claude-haiku-5-5`, and `fable` →
+  `claude-fable-5-2`.
+- Explicit IDs stay pinned.
+- Fable is opt-in and requires `--max-budget-usd`. Suggest it only for a
+  token-efficient important task and get the reviewer's approval before dispatch.
 
-## How To Dispatch
+## Direct Dispatch
 
-Use `scripts/dispatch.sh` for all invocations. It handles flag routing, JSON
-parsing, cost logging, profile fallback, and artifact paths.
+Use `scripts/dispatch.sh` for direct Claude CLI work. It owns flag routing,
+stream parsing, cost logging, profile fallback, and artifacts.
 
 ```bash
 exec scripts/dispatch.sh <profile> <target_dir> "<prompt>" [flags]
 ```
 
-- `<profile>` — one of: `plan`, `implement`, `review`, `wide-open`, `claws-out`
-- `<target_dir>` — working directory (repo or workspace folder). Absolute paths
-  preferred; relative paths resolve against the caller's current directory.
-- `<prompt>` — the full task description for Claude CLI
-
 Common examples:
 
 ```bash
-exec scripts/dispatch.sh plan ~/.openclaw/workspace \
-  "Review this template and suggest a better bootstrap block." \
+exec scripts/dispatch.sh plan /path/to/repo "Map the affected files." \
   --model opus --effort max --max-turns 16 --max-budget-usd 6
 
-exec scripts/dispatch.sh review ~/projects/example \
-  "Review the current branch vs main for regressions and missing tests." \
-  --model opus --effort max --max-turns 20
+exec scripts/dispatch.sh review /path/to/repo \
+  "Review this branch against main for regressions." --model opus --effort max
 
-exec scripts/dispatch.sh implement ~/projects/example \
-  "Implement the agreed small refactor and run focused tests." \
-  --model opus --effort max --max-turns 30
+exec scripts/dispatch.sh implement /path/to/repo \
+  "Implement the agreed refactor and run focused tests." --worktree
 ```
 
-For repo work, add `--worktree` when isolation is useful:
+Use absolute target paths. Add `--worktree` for isolated repo changes when useful.
 
-```bash
-exec scripts/dispatch.sh implement /path/to/repo "task..." --worktree
-```
+## Prompt Contract
 
-## Timeout Rule
+Give Foreman:
 
-Foreman runs often outlive short wrapper timeouts. Do not use tiny wrapper
-timeouts like 120s. Prefer starting the process with an early yield, then poll.
-Use bounded ceilings: about 900s for `plan`, 1800s for `implement`/`review`, and
-3600s only for large codebase exploration plus edits/test loops.
+1. user intent and confirmed decisions;
+2. the smallest sufficient evidence packet and exact files;
+3. acceptance criteria and required output shape;
+4. explicit prohibitions on unauthorized external actions, installs, upgrades,
+   repairs, restarts, or package-manager commands.
 
-If a run exits with `SIGKILL` and no Claude result, suspect wrapper timeout first.
+Ask for compact conclusions and concrete evidence. `wide-open` prompts are not
+enforcement; monitor the early stream and stop unauthorized activity.
 
-## Prompting Rules
+## Timeout And Completion
 
-- Give Foreman the user intent, current decision state, files to read, and exact
-  output shape.
-- Tell Foreman which prior suggestions are confirmed vs. merely context.
-- For parallel lanes, assign different angles so results are complementary.
-- Ask for compact conclusions plus concrete artifacts, not open-ended essays.
-- Keep external actions out of Foreman prompts unless explicitly authorized.
-- Workspace install, upgrade, repair, and restart approval rules also bind
-  delegated runs. Without approval, forbid package-manager commands—including
-  background or worktree-local installs—and treat missing dependencies as a
-  blocker.
-- For `wide-open` runs, monitor the early stream/process list and interrupt
-  unauthorized install or restart activity; prompt wording is not enforcement.
+Do not wrap ordinary Foreman work in a 120-second process timeout. Prefer early
+yield plus bounded collection: about 900 seconds for planning and 1,800 seconds
+for implementation or review. Reserve 3,600 seconds for genuinely large work.
 
-`dispatch.sh` appends a final-output guardrail for constrained profiles, so Claude
-should end with a written summary rather than a final tool call.
+After each run:
 
-## Post-Execution
+1. Check stop reason and written result.
+2. Inspect saved artifacts if it ended on tool use or without a result event.
+3. Treat `max_turns` as partial work, not success.
+4. Review worktree diffs before integrating.
+5. Report the strongest recommendation rather than forwarding the transcript.
 
-After every dispatch:
+## Auth And Fallback
 
-1. Check stop reason.
-2. Read and synthesize the `result`.
-3. If `tool_use` ended without a summary, inspect saved artifacts and re-dispatch
-   with an explicit final-summary requirement.
-4. If `max_turns`, decide whether the partial result is enough or continue.
-5. If permission denials occurred, adjust the profile or prompt only as needed.
-6. For worktree runs, review the diff before merging.
-7. Report back with the strongest recommendation, not an undigested transcript.
+Native consultations use OpenClaw Anthropic auth profiles by default. A successful
+test must prove the resolved model, runtime, and auth profile in the spawn receipt
+or equivalent trusted status—not merely produce Claude text. Never extract stored
+credentials to make the direct dispatcher imitate native routing.
 
-## Auth Profiles
+Direct CLI auth remains available through ambient login, explicit env-backed
+profiles, the automatic profile fallback file, and the Mac auth router. Detailed
+selection, verification, and fallback rules live in
+[consult and auth routing](references/consult-and-auth.md).
 
-Foreman defaults to ambient Claude CLI auth. On machines with multiple Claude
-setup-token accounts, a run can pin a profile:
+If Claude is quota-blocked, try the configured fallback lane. If all Claude lanes
+fail, record the failure and report the blocker; do not disguise another model as
+Foreman.
 
-```bash
-exec scripts/dispatch.sh plan /path/to/repo \
-  "Reply exactly: FOREMAN_PROFILE_OK" \
-  --model opus --effort max --profile work
-```
+## Budget And Logs
 
-Profile resolution is optional and env-only:
+The direct dispatcher enforces an `$80` rolling five-hour budget: warn below
+`$15`, block below `$5` unless explicitly forced. `--max-turns` is not a spend
+cap; use `--max-budget-usd` when a hard per-run ceiling matters.
 
-- Default profiles file: `~/.openclaw/claude-profiles.json`
-- Override: `FOREMAN_CLAUDE_PROFILES_FILE=/path/to/claude-profiles.json`
-- Shape: `profiles.<name>.env_var` names the env var containing the Claude setup
-  token.
-- Tokens never belong in scripts or profile JSON.
-
-Do not conflate Foreman profile pinning with OpenClaw model-provider selection.
-Foreman can pin a Claude account without adding a new `/models` provider.
-
-## Mac Node Auth Router
-
-For <YourMacNode>/Mac-hosted Claude work, keep tokens Mac-local and route auth through
-`scripts/mac-node-claude-foreman-auth-router.sh`.
-
-Canonical source:
-- `skills/claude-foreman/scripts/mac-node-claude-foreman-auth-router.sh`
-
-Installed Mac skill copy:
-- `~/.openclaw/skills/claude-foreman`
-
-Convenience Mac command:
-- `~/.openclaw/bin/mac-node-claude-foreman-auth-router.sh`
-- This should be a symlink to
-  `~/.openclaw/skills/claude-foreman/scripts/mac-node-claude-foreman-auth-router.sh`,
-  not a second real copy.
-
-Mac env file:
-- `~/.openclaw/.env`, mode `600`
-- Default token variable: `ANTHROPIC_OAUTH_TOKEN`
-- Optional profile variables: `ANTHROPIC_OAUTH_TOKEN1`, `ANTHROPIC_OAUTH_TOKEN2`
-
-The router exports `CLAUDE_CODE_OAUTH_TOKEN` only for the child process, then
-execs either `claude` directly or a command after `--`. This lets a Mac Foreman
-dispatch inherit the setup token without putting token values in scripts,
-profiles, logs, or repo files.
-
-Examples:
-
-```bash
-~/.openclaw/bin/mac-node-claude-foreman-auth-router.sh \
-  -p "Reply exactly: MAC_ROUTER_OK"
-
-~/.openclaw/bin/mac-node-claude-foreman-auth-router.sh -- \
-  ~/.openclaw/skills/claude-foreman/scripts/dispatch.sh plan /path/to/repo \
-  "Review this and summarize findings."
-```
-
-## Budget Protection
-
-**Hard limit: $80 per rolling 5-hour window.** The dispatch script sums costs
-from the last 5 hours in `cost-log.json` before each run: if remaining budget
-is under $5 the dispatch is **blocked** (override with `--force`); under $15 it
-warns but proceeds. Respect the budget warnings, but do not let routine cost
-concerns silently downgrade a user-requested Foreman run from Opus/max; report
-the budget issue if it blocks or meaningfully changes the lane.
-
-`--max-turns` bounds agent interaction, not spend. Use `--max-budget-usd <N>`
-for a real Claude CLI per-run dollar ceiling. Every Fable dispatch requires an
-explicit `--max-budget-usd`; the wrapper fails closed when it is absent.
-
-## Fallback
-
-If Claude CLI is rate-limited or quota-blocked:
-
-1. Try the configured profile fallback lane when available.
-2. If still blocked, check whether Codex CLI is available and authed.
-3. Otherwise log the failure and tell the reviewer what blocked the run.
-
-## Logging
-
-All dispatch metadata is logged to `cost-log.json` in this skill directory. Each
-run also writes raw stream events under `artifacts/streams/`. Runtime learnings,
-gotchas, and adjustments go in `NOTES.md`.
+Dispatch metadata goes to `cost-log.json`; raw stream events go under
+`artifacts/streams/`; durable runtime findings belong in `NOTES.md`.

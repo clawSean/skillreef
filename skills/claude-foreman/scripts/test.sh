@@ -166,6 +166,20 @@ run_dispatch() {
     "$SKILL_DIR/scripts/dispatch.sh" plan "$target" "$prompt" "$@" 2>&1
 }
 
+run_profile_dispatch() {
+  local profile="$1"
+  local mode="$2"
+  local target="$3"
+  local prompt="$4"
+  shift 4
+
+  FAKE_CLAUDE_MODE="$mode" \
+  FAKE_CLAUDE_LOG="$TMPDIR/claude-$mode.log" \
+  FOREMAN_CLAUDE_PROFILES_FILE="${FOREMAN_CLAUDE_PROFILES_FILE:-$TMPDIR/no-default-profiles.json}" \
+  PATH="$TMPDIR/fake-bin:$PATH" \
+    "$SKILL_DIR/scripts/dispatch.sh" "$profile" "$target" "$prompt" "$@" 2>&1
+}
+
 echo "=== claude-foreman offline tests ==="
 echo ""
 
@@ -245,6 +259,14 @@ assert_contains "$(cat "$TMPDIR/claude-success.log")" "stream-json" "uses stream
 assert_contains "$(cat "$TMPDIR/claude-success.log")" "--verbose" "passes --verbose"
 assert_contains "$(cat "$TMPDIR/claude-success.log")" "FINAL-OUTPUT REQUIREMENT" "appends final-output guardrail"
 assert_contains "$(cat "$TMPDIR/claude-success.log")" "Bash(git:*),Bash(ls:*)" "uses separate Bash allowlist entries"
+
+: > "$TMPDIR/claude-success.log"
+consult_out=$(run_profile_dispatch consult success "$TMPDIR/target" "bounded consultation")
+assert_contains "$consult_out" "profile=consult model=claude-sonnet-5-5 turns=6" "consult defaults to Sonnet with six turns"
+assert_contains "$consult_out" "Effort: high" "consult defaults to high effort"
+assert_contains "$(cat "$TMPDIR/claude-success.log")" "Bash(*)" "consult preserves broad shell capability"
+assert_contains "$(cat "$TMPDIR/claude-success.log")" "Read,Glob,Grep,Edit,MultiEdit,Write,WebFetch,Bash(*)" "consult preserves the wide Foreman tool surface"
+assert_contains "$(cat "$TMPDIR/claude-success.log")" "By turn 4" "consult requires synthesis by turn four"
 
 : > "$TMPDIR/claude-success.log"
 budget_out=$(run_dispatch success "$TMPDIR/target" "budget prompt" --model fable --max-turns 3 --max-budget-usd 1.25)

@@ -2,7 +2,7 @@
 # claude-foreman dispatch script
 # Usage: dispatch.sh <profile> <target_dir> "<prompt>" [extra_flags...]
 #
-# Profiles: plan, implement, review, wide-open, claws-out (legacy alias: unsafe)
+# Profiles: consult, plan, implement, review, wide-open, claws-out (legacy alias: unsafe)
 # Extra flags: --model sonnet, --effort max, --worktree, --force, --max-turns N,
 #              --max-budget-usd N,
 #              --provider claude-cli|claude-work, --profile <name>,
@@ -150,6 +150,24 @@ ADD_GUARDRAIL=1
 
 # --- Profile flags ---
 case "$PROFILE" in
+  consult)
+    # The fast opinion lane keeps the broad Foreman tool surface. Its speed
+    # comes from a smaller turn budget, tighter prompt contract, and Sonnet/high
+    # defaults—not from removing capabilities that a consultation may need.
+    PERM_MODE="dontAsk"
+    ALLOWED_TOOLS="Read,Glob,Grep,Edit,MultiEdit,Write,WebFetch,Bash(*)"
+    MAX_TURNS="${EXTRA_MAX_TURNS:-6}"
+    DEFAULT_MODEL="sonnet"
+    DEFAULT_EFFORT="high"
+    GUARDRAIL="
+
+---
+CONSULT-LANE REQUIREMENT: Work from the evidence packet first. Do not start
+workspace-wide discovery unless the supplied evidence is insufficient. Keep all
+available tools usable when they are genuinely needed. By turn 4, stop discovery
+and write the best complete synthesis you can: verdict, material evidence,
+uncertainties, and recommended next action. Do not end on a tool call."
+    ;;
   plan)
     PERM_MODE="plan"
     ALLOWED_TOOLS="Read,Glob,Grep,Bash(git:*),Bash(ls:*),Bash(cat:*),Bash(wc:*),Bash(head:*),Bash(tail:*),Bash(env:*),Bash(pwd:*),Bash(date:*),Bash(find:*),Bash(echo:*)"
@@ -200,7 +218,7 @@ Bash(env:*),Bash(pwd:*),Bash(date:*),Bash(find:*),Bash(echo:*)"
     ADD_GUARDRAIL=0
     ;;
   *)
-    echo "[foreman] Unknown profile: $PROFILE (use: plan, implement, review, wide-open, claws-out)" >&2
+    echo "[foreman] Unknown profile: $PROFILE (use: consult, plan, implement, review, wide-open, claws-out)" >&2
     exit 1
     ;;
 esac
@@ -213,6 +231,7 @@ if [[ "$PROFILE" =~ ^(claws-out|unsafe)$ ]] && [[ "${EUID:-$(id -u)}" -eq 0 ]]; 
 fi
 
 MODEL="${MODEL:-$DEFAULT_MODEL}"
+EFFORT="${EFFORT:-${DEFAULT_EFFORT:-}}"
 
 # Resolve family aliases ourselves so older CLI releases cannot silently choose
 # a previous generation. Explicit version IDs are intentionally left unchanged.
