@@ -37,6 +37,7 @@ expected_reference_names = {
     "payload-recipes.md", "rendering-guardrails.md",
     "rich-message-client-compat.md",
     "rich-rendering-matrix.md",
+    "sticker-pack-publishing.md",
     "telegram-admin-control.md",
     "telegram-forum-topics.md",
     "telegram-mini-apps.md",

@@ -1,6 +1,6 @@
 ---
 name: "telegram-ui"
-description: "Use for Telegram replies, controls, polls, reactions, media, topics, and rendering repair."
+description: "Use for Telegram replies, controls, polls, reactions, media, sticker packs, topics, and rendering repair."
 ---
 
 # Telegram
@@ -102,6 +102,7 @@ Only agent callbacks use the recipe's legacy `value` until the typed canary
 - Prefer the injected voice transcript. If absent, say so and follow the active
   `clawpilot` transcript-repair guidance; never pretend to hear it.
 - Keep sticker, custom-emoji, and forum-topic icon IDs distinct.
+- For creating or updating a sticker pack, read [sticker-pack publishing](references/sticker-pack-publishing.md); a video preview or uploaded file is not proof of a native sticker.
 - Open only the active specialty branch: [admin controls](references/telegram-admin-control.md),
   [forum topics](references/telegram-forum-topics.md), or
   [Mini Apps](references/telegram-mini-apps.md).
@@ -124,6 +125,7 @@ Use first-pass composition, not a manual checklist or second model review.
 
 Details: [rendering guardrails](references/rendering-guardrails.md), [payloads](references/payload-recipes.md), [compatibility](references/rich-message-client-compat.md),
 [evidence](references/rich-rendering-matrix.md), [admin](references/telegram-admin-control.md),
-[topics](references/telegram-forum-topics.md), [Mini Apps](references/telegram-mini-apps.md).
+[topics](references/telegram-forum-topics.md), [Mini Apps](references/telegram-mini-apps.md),
+[sticker packs](references/sticker-pack-publishing.md).
 `scripts/test.sh` validates. Keep rules undated; require canary proof.
 Optional fail-open hook: [PLUGIN.md](PLUGIN.md). The skill works without it.
