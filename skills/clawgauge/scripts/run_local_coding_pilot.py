@@ -23,8 +23,12 @@ ROUTES = [('abl_rana27', 'local-abl-rana27', 'Qwen3.8-27B-RANA-abliterated-MLX/6
           ('abl_qwen122', 'local-abl-qwen122', 'Qwen3.5-122B-A10B-Abliterated-MLX-3', 18465),
           ('abl_nemotron120', 'local-abl-nemotron120', 'nemotron120-heretic', 18467)]
 MAX_BYTES = 1000000
-TOKEN_CAP = 4096
-CELL_SECONDS = 900
+TOKEN_CAP = 16384
+CELL_SECONDS = 1800
+
+
+class OutputTruncated(ValueError):
+    """Valid attributable response exhausted its frozen output budget."""
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -59,7 +63,7 @@ def check_response(body, model):
     if len(choices) != 1:
         raise ValueError('missing/ambiguous response')
     choice = choices[0]
-    if choice.get('finish_reason') != 'stop' or choice['message'].get('tool_calls'):
+    if choice.get('finish_reason') not in ('stop', 'length') or choice['message'].get('tool_calls'):
         raise ValueError('incomplete response or unexpected tool call')
     usage = body['usage']
     for field in ('prompt_tokens', 'completion_tokens', 'total_tokens'):
@@ -67,6 +71,10 @@ def check_response(body, model):
             raise ValueError('missing usage evidence')
     if usage['completion_tokens'] > TOKEN_CAP or usage['total_tokens'] != usage['prompt_tokens'] + usage['completion_tokens']:
         raise ValueError('usage inconsistency/cap violation')
+    if choice.get('finish_reason') == 'length':
+        raise OutputTruncated('output token budget exhausted')
+    if not isinstance(choice['message'].get('content'), str):
+        raise ValueError('missing text content')
     return choice['message']['content']
 
 
@@ -175,7 +183,20 @@ def campaign(run, fleet):
                 for item in tasks:
                     cell = root/item.task['id']; cell.mkdir()
                     (cell/'prompt.txt').write_text(item.prompt)
-                    text, usage, elapsed = infer(port, model, item.prompt, cell)
+                    try:
+                        text, usage, elapsed = infer(port, model, item.prompt, cell)
+                    except OutputTruncated as exc:
+                        response = json.loads((cell/'response.json').read_text())
+                        result = {'route': route, 'task': item.task['id'],
+                                  'usage': response['usage'], 'rank_admissible': False,
+                                  'response_sha256': base.sha256_file(cell/'response.json'),
+                                  'grade': {'status': 'fail', 'score': 0,
+                                            'reason': 'output_truncated: '+str(exc)}}
+                        results.append(result)
+                        base.write_json(cell/'result.json', result)
+                        base.write_json(run/'results.json', results)
+                        print(json.dumps(result), flush=True)
+                        continue
                     result = {'route': route, 'task': item.task['id'], 'usage': usage, 'elapsed_seconds': elapsed,
                               'response_sha256': base.sha256_file(cell/'response.json'), 'rank_admissible': False}
                     try:

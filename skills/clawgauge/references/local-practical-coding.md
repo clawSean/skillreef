@@ -10,7 +10,7 @@ suite's independent-observer, research-grader, or aggregate-quota gates.
 
 The current frozen candidates are RANA 27B, Qwen 122B, and Nemotron 120B.
 Each receives one identical synthetic prompt per card, no tools, no retries,
-and at most 4,096 generated tokens per call. The cards cover exception graphs,
+and at most 16,384 generated tokens per call. The cards cover exception graphs,
 durable idempotency, and tenant authorization. A separate exact-output canary
 precedes each route. Failure, truncation, model mismatch, missing usage, or
 memory admission errors remain evidence; nothing silently falls back.
@@ -24,7 +24,7 @@ The benchmark is direct-service evidence, not an OpenClaw-agent tool-use test.
 A fresh seed-fail/saved-reference-pass calibration runs before any model call.
 All requests, responses, usage, prompt hashes, task/catalog/controller hashes,
 fleet hashes, results, and failures remain in a new run directory. Each request
-has a 900-second parent-enforced deadline; a timeout stops the campaign and its
+has a 1,800-second parent-enforced deadline; a timeout stops the campaign and its
 owned server. HTTP proxies and redirects are disabled.
 
 ## Grading boundary
@@ -69,3 +69,12 @@ original repository, preserved checkout, and dependency audit.
 all three saved reference solutions pass inside disposable VMs.
 `runs/20261211-local-three-model-diagnostic/`: live comparison attempt; inspect
 `outcome.json` before calling it complete. Failed attempts are never replaced.
+
+## Matched-budget continuation
+
+The initial 4,096-token run is preserved unchanged. Owner-authorized continuation
+uses a fresh run ID and the same 16,384-token budget for all three routes. A valid
+identity/usage-checked truncated response is recorded as a failed cell and the
+next distinct task proceeds without retry. Identity, transport, timeout, canary,
+memory and grader-infrastructure failures still stop the campaign. No partial
+truncated artifact is executed or counted as a pass.

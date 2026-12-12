@@ -16,7 +16,13 @@ class LocalPilotTests(unittest.TestCase):
         with self.assertRaises(ValueError): pilot.check_response(self.body(),'alias')
     def test_truncation(self):
         b=self.body();b['choices'][0]['finish_reason']='length'
-        with self.assertRaises(ValueError): pilot.check_response(b,'exact')
+        with self.assertRaises(pilot.OutputTruncated): pilot.check_response(b,'exact')
+    def test_truncated_identity_still_enforced(self):
+        b=self.body(); b['choices'][0]['finish_reason']='length'
+        with self.assertRaisesRegex(ValueError, 'model mismatch'): pilot.check_response(b,'alias')
+    def test_truncated_usage_still_enforced(self):
+        b=self.body(); b['choices'][0]['finish_reason']='length'; b['usage']['total_tokens']=0
+        with self.assertRaisesRegex(ValueError, 'usage inconsistency'): pilot.check_response(b,'exact')
     def test_cap(self):
         b=self.body();b['usage']['completion_tokens']=99999
         with self.assertRaises(ValueError): pilot.check_response(b,'exact')
