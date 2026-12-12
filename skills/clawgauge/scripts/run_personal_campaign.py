@@ -16,6 +16,7 @@ from pathlib import Path
 from typing import Any
 
 from process_cleanup import terminate_process_tree
+from personal_campaign_telemetry import aggregate_usage, bind_worker_usage, empty_usage
 
 SCHEMA = "clawgauge.personal-campaign.v5"
 TASKS = ["t1-bugfix-discount", "t2-add-tests-normalizer", "t2-config-loader"]
@@ -494,6 +495,8 @@ def main() -> int:
     campaign_started = time.monotonic()
     failures = 0
     timed_out_campaign = False
+    attempted_receipts: list[dict[str, Any]] = []
+    telemetry_errors: list[str] = []
     with tempfile.TemporaryDirectory(prefix="clawgauge-runtime-") as raw_runtime:
         runtime_root = Path(raw_runtime).resolve()
         for cell in cells:
@@ -526,21 +529,48 @@ def main() -> int:
                 timeout_seconds=min(bounds["cell_timeout_seconds"], remaining),
                 grace_seconds=bounds["kill_grace_seconds"],
             )
+            worker_receipt_path = evidence_root / "worker-receipt.json"
+            worker_receipt = None
+            receipt_read_error = False
+            if worker_receipt_path.is_file():
+                try:
+                    worker_receipt = json.loads(worker_receipt_path.read_text())
+                except (OSError, ValueError):
+                    receipt_read_error = True
+            cell_receipt, receipt_invalid = bind_worker_usage(
+                spec["cell_sha256"], worker_receipt,
+                process_exit_code=code, process_timed_out=timed_out,
+            )
+            if receipt_read_error or receipt_invalid or not cell_receipt["score_eligible"]:
+                telemetry_errors.append(spec["cell_sha256"])
+            attempted_receipts.append(cell_receipt)
             write_json(
                 evidence_root / "supervisor-receipt.json",
                 {
                     "cell_sha256": spec["cell_sha256"],
+                    "cell_id": spec["cell_sha256"],
                     "duration_seconds": round(duration, 3),
                     "exit_code": code,
                     "timed_out": timed_out,
                     "retry": 0,
                     "observed_cost_usd": None,
+                    "telemetry_valid": cell_receipt["telemetry_valid"],
+                    "completion": cell_receipt["completion"],
+                    "score_eligible": cell_receipt["score_eligible"],
+                    "diagnostic_only": cell_receipt["diagnostic_only"],
+                    "diagnostic_reason": cell_receipt["diagnostic_reason"],
+                    "usage": cell_receipt["usage"] if cell_receipt["usage"] is not None else empty_usage(),
                 },
             )
             failures += int(code != 0)
+    campaign_usage = aggregate_usage(attempted_receipts)
+    telemetry_error = "incomplete-or-invalid-cell-telemetry" if telemetry_errors else None
     write_json(
         run_dir / "campaign-receipt.json",
         {
+            "usage": campaign_usage,
+            "telemetry_error": telemetry_error,
+            "invalid_cell_ids": telemetry_errors,
             "attempted_cells": len(list((run_dir / "cells").glob("*/supervisor-receipt.json"))),
             "failed_cells": failures,
             "campaign_timed_out": timed_out_campaign,
@@ -549,7 +579,7 @@ def main() -> int:
     )
     if timed_out_campaign:
         return 124
-    return 1 if failures else 0
+    return 1 if failures or telemetry_errors else 0
 
 
 if __name__ == "__main__":

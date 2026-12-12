@@ -1557,54 +1557,24 @@ def main() -> int:
                 ],
             },
         )
-        estimate_path = tmp / "campaign-estimate.json"
-        run(
-            str(SCRIPTS / "estimate_campaign.py"),
-            str(pilot_path),
-            "--cache-profile",
-            "controlled-cold-then-warm",
-            "--tasks",
-            "9",
-            "--repetitions",
-            "3",
-            "--budget-hours",
-            "5",
-            "--json",
-            str(estimate_path),
-        )
+        estimate_path = tmp / "campaign-budget-preview.json"
+        run(str(SCRIPTS / "estimate_campaign.py"), "--out", str(estimate_path))
         estimate = load(estimate_path)
-        assert estimate["route_count"] == 2
-        assert estimate["routes"][0]["counts"]["task_wall_ms"] == 27
-        assert estimate["routes"][1]["expected_ms"] > estimate["routes"][0]["expected_ms"] * 7
-        assert estimate["expected_ms"] == sum(route["expected_ms"] for route in estimate["routes"])
-        assert estimate["within_budget"] is True
-        mismatch = run(
-            str(SCRIPTS / "estimate_campaign.py"),
-            str(pilot_path),
-            "--cache-profile",
-            "route-native",
-            "--tasks",
-            "9",
-            "--repetitions",
-            "3",
-            expected=2,
-        )
-        assert "does not match" in mismatch.stderr
-        unbound_pilot = load(pilot_path)
-        unbound_pilot["routes"][1]["cache_trace_proof"]["sha256"] = "sha256:" + "0" * 64
-        write(pilot_path, unbound_pilot)
-        unbound = run(
-            str(SCRIPTS / "estimate_campaign.py"),
-            str(pilot_path),
-            "--cache-profile",
-            "controlled-cold-then-warm",
-            "--tasks",
-            "9",
-            "--repetitions",
-            "3",
-            expected=2,
-        )
-        assert "cache trace proof is invalid" in unbound.stderr
+        assert estimate["cells_planned"] == 507
+        assert len(estimate["route_cell_counts"]) == 13
+        assert set(estimate["route_cell_counts"].values()) == {39}
+        assert estimate["status"] == "not_qualified"
+        assert estimate["cost_cap_usd"] is None and estimate["p90_wall_seconds"] is None
+        assert estimate["authorized_candidate_calls"] == estimate["candidate_calls_executed"] == 0
+        malformed = tmp / "malformed-budget-assumptions.json"
+        write(malformed, {})
+        key_path = tmp / "budget-seal-key"
+        key_path.write_bytes(b"synthetic-self-test-budget-seal-key-0123456789")
+        key_path.chmod(0o600)
+        unsealed = json.loads(run(str(SCRIPTS / "estimate_campaign.py"),
+                                 "--assumptions", str(malformed),
+                                 "--seal-key-file", str(key_path)).stdout)
+        assert unsealed["status"] == "not_qualified" and unsealed["authorized_candidate_calls"] == 0
         checks += 7
 
         truth_test = run(str(SCRIPTS / "test_truthfulness.py"))

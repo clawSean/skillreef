@@ -2,6 +2,16 @@
 
 The v5 quick path is a bounded **requested-route coding screen**, not a universal
 model comparison, an OS sandbox, or a production adoption gate.
+For a direct Claude subscription campaign, use the separate
+[bounded matched-core design](direct-claude-campaign-design.md); this Gateway
+quick path uses `BenchmarkHarness` with the `openclaw` adapter and cannot hand
+off the subscription account. OpenClaw's model-scoped `agentRuntime.id="claude-cli"`
+is a Claude Code backend selector, not a ClawBench/`AgentHarness` adapter ID.
+The installed `claude/*` router plugin also does not provide the required
+explicit per-invocation personal pin; its default argv begins with `-p` and
+falls back to a mutable active profile. The direct-subscription execution path
+remains unimplemented and blocked. A future benchmark-only launcher must follow
+the design note's profile-order, notification-env, and no-live-config gates.
 
 ## Preparation
 
@@ -52,6 +62,10 @@ model comparison, an OS sandbox, or a production adoption gate.
   native result and frozen inputs. Keep failed outputs and logs; infrastructure
   failures make the matrix incomplete, while genuine quality failures remain
   evidence rather than disappearing from the denominator.
+- The complete worker usage object has a closed normalized schema. Unknown or
+  missing keys, unallowlisted enums, duplicate or unknown observed fields, and
+  value/observation mismatches quarantine the cell before supervisor-receipt
+  persistence; never reflect worker-controlled private labels into evidence.
 - Only model/provider are submitted by the native quick-path harness. Other
   requested control fields are frozen intent, **not observed or enforced route
   proof**. Reasoning, fast state, account, effective model and fallback require
@@ -59,8 +73,11 @@ model comparison, an OS sandbox, or a production adoption gate.
   Frozen quality floors record intent; this screen does not grant an adoption or
   value verdict from them. Use the full evidence comparator for that decision.
 - Missing token/cost provenance is `n/a`, not zero; native schema defaults do not
-  establish observed usage. Estimated cost is not billed cost. No hard dollar cap
-  is claimed: use the fixed workload, deadlines and a declared soft estimate.
+  establish observed usage. Estimated or provider-reported/API-equivalent cost
+  is not billed cost; `billed_cost_usd` stays null without independent billing
+  evidence. No hard dollar cap is claimed: use the fixed workload, deadlines
+  and a declared soft estimate. See the direct-Claude design for official
+  subscription-limit and usage-credit semantics.
 - Config admission and mock/native-schema regression passes prove only their
   stated boundaries. They do not prove real-provider startup, subscription
   availability, tool isolation, benchmark quality, or model superiority.

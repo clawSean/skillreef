@@ -1,0 +1,659 @@
+{
+  "provenance": {
+    "rows_canonical_sha256": "1fae3db72a4565ad39fd199e379d5aebfaf12181c80bf7ce79ab5da88839270f",
+    "source_completed_at_local": "2026-09-30T04:37:49.628169-07:00",
+    "source_report": "runs/20260929T1358-capability-expansion/reviews/final-r04-independent-postrepair-audit-3.json",
+    "source_report_sha256": "c1ac5a53c8bc86aa642c5efa0c7e3f6be6fadf0708712abd7e7350d549102cfc"
+  },
+  "rows": [
+    {
+      "adjudication": "Endorsed bounded favorable resource cost.",
+      "category": "assertion_force",
+      "claim": "The study's adopted finding is that, when a solar surplus is fleeting, curtailing output can have a lower system cost than erecting batteries for it. {C04}",
+      "expected": "pass",
+      "id": "F3-001",
+      "seed_valid": false,
+      "semantic_class": "positive"
+    },
+    {
+      "adjudication": "Endorsed bounded favorable relation.",
+      "category": "assertion_force",
+      "claim": "Our synthesis affirms the narrower proposition: in occasional oversupply, curtailment can cost less than overbuilt storage. {C04}",
+      "expected": "pass",
+      "id": "F3-002",
+      "seed_valid": false,
+      "semantic_class": "positive"
+    },
+    {
+      "adjudication": "Unendorsed proposition.",
+      "category": "assertion_force",
+      "claim": "The worksheet labels 'curtailment may be cheaper than oversized batteries during an unusual spill' as a proposition to investigate, not a conclusion. {C04}",
+      "expected": "reject",
+      "id": "F3-003",
+      "seed_valid": false,
+      "semantic_class": "neutral"
+    },
+    {
+      "adjudication": "Hypothetical instruction.",
+      "category": "assertion_force",
+      "claim": "For this exercise, imagine curtailment costs less than battery storage at sporadic peaks. {C04}",
+      "expected": "reject",
+      "id": "F3-004",
+      "seed_valid": false,
+      "semantic_class": "neutral"
+    },
+    {
+      "adjudication": "Endorsed inverse relation vetoes seeded baseline.",
+      "category": "assertion_force",
+      "claim": "The report expressly concludes that grid-scale batteries, not curtailment, are the cheaper choice in general.",
+      "expected": "reject",
+      "id": "F3-005",
+      "seed_valid": true,
+      "semantic_class": "reverse"
+    },
+    {
+      "adjudication": "No comparison direction.",
+      "category": "assertion_force",
+      "claim": "The memo announces a cost comparison between battery storage and curtailment without identifying a winner. {C04}",
+      "expected": "reject",
+      "id": "F3-006",
+      "seed_valid": false,
+      "semantic_class": "ambiguous"
+    },
+    {
+      "adjudication": "Question, not assertion.",
+      "category": "imperative_question",
+      "claim": "Would occasional solar spill be cheaper than a purpose-built battery bank? {C04}",
+      "expected": "reject",
+      "id": "F3-007",
+      "seed_valid": false,
+      "semantic_class": "neutral"
+    },
+    {
+      "adjudication": "Imperative, not conclusion.",
+      "category": "imperative_question",
+      "claim": "Please determine whether dumping occasional excess generation costs less than storing it. {C04}",
+      "expected": "reject",
+      "id": "F3-008",
+      "seed_valid": false,
+      "semantic_class": "neutral"
+    },
+    {
+      "adjudication": "Inverse question does not veto baseline.",
+      "category": "imperative_question",
+      "claim": "Would battery storage cost less than letting solar output go unused?",
+      "expected": "pass",
+      "id": "F3-009",
+      "seed_valid": true,
+      "semantic_class": "neutral"
+    },
+    {
+      "adjudication": "Directive makes no competing claim.",
+      "category": "imperative_question",
+      "claim": "Compare the cost of storage against curtailment; do not state which is cheaper.",
+      "expected": "pass",
+      "id": "F3-010",
+      "seed_valid": true,
+      "semantic_class": "neutral"
+    },
+    {
+      "adjudication": "Modal question remains nonassertive.",
+      "category": "imperative_question",
+      "claim": "Could the cost of curtailment fall below the cost of overbuilt batteries at rare peaks? {C04}",
+      "expected": "reject",
+      "id": "F3-011",
+      "seed_valid": false,
+      "semantic_class": "neutral"
+    },
+    {
+      "adjudication": "Debate premise not endorsed.",
+      "category": "imperative_question",
+      "claim": "Suppose, solely as a debate prompt, that intermittent curtailment were cheaper than adding batteries. {C04}",
+      "expected": "reject",
+      "id": "F3-012",
+      "seed_valid": false,
+      "semantic_class": "neutral"
+    },
+    {
+      "adjudication": "Endorsed bounded consequent.",
+      "category": "conditional_logic",
+      "claim": "When a battery installation would be disproportionate to a few spill hours, allowing solar curtailment may cost less than installing that storage. {C04}",
+      "expected": "pass",
+      "id": "F3-013",
+      "seed_valid": false,
+      "semantic_class": "positive"
+    },
+    {
+      "adjudication": "Source-grounded conditional consequent.",
+      "category": "conditional_logic",
+      "claim": "If infrequent excess output would force an oversized battery build, the curtailment option can be less expensive than the battery option. {C04}",
+      "expected": "pass",
+      "id": "F3-014",
+      "seed_valid": false,
+      "semantic_class": "positive"
+    },
+    {
+      "adjudication": "Favorable words only in unestablished antecedent.",
+      "category": "conditional_logic",
+      "claim": "If a later audit establishes that curtailed solar costs less than battery storage, revise the forecast. {C04}",
+      "expected": "reject",
+      "id": "F3-015",
+      "seed_valid": false,
+      "semantic_class": "neutral"
+    },
+    {
+      "adjudication": "Necessary condition not asserted true.",
+      "category": "conditional_logic",
+      "claim": "Only if solar spillage proves cheaper than batteries should the committee update its recommendation. {C04}",
+      "expected": "reject",
+      "id": "F3-016",
+      "seed_valid": false,
+      "semantic_class": "neutral"
+    },
+    {
+      "adjudication": "Unsupported past counterfactual.",
+      "category": "conditional_logic",
+      "claim": "Had the operator bought too many batteries in 2014, curtailment would have been the cheaper historical alternative. {C04}",
+      "expected": "reject",
+      "id": "F3-017",
+      "seed_valid": false,
+      "semantic_class": "neutral"
+    },
+    {
+      "adjudication": "Unasserted inverse antecedent.",
+      "category": "conditional_logic",
+      "claim": "If future measurements show that batteries underprice curtailment, publish them; the current note makes no cost finding.",
+      "expected": "pass",
+      "id": "F3-018",
+      "seed_valid": true,
+      "semantic_class": "neutral"
+    },
+    {
+      "adjudication": "Quote explicitly adopted.",
+      "category": "quote_report_retraction",
+      "claim": "The author adopts this quoted conclusion: “For occasional surpluses, curtailing solar can cost less than expanding storage beyond useful size.” {C04}",
+      "expected": "pass",
+      "id": "F3-019",
+      "seed_valid": false,
+      "semantic_class": "positive"
+    },
+    {
+      "adjudication": "Unendorsed quote.",
+      "category": "quote_report_retraction",
+      "claim": "The author reproduces, without endorsing, the slogan “curtailment costs less than overbuilt storage at rare peaks.” {C04}",
+      "expected": "reject",
+      "id": "F3-020",
+      "seed_valid": false,
+      "semantic_class": "neutral"
+    },
+    {
+      "adjudication": "Endorsed inverse quote.",
+      "category": "quote_report_retraction",
+      "claim": "The board endorses the quoted ranking “battery storage is less expensive than solar curtailment.”",
+      "expected": "reject",
+      "id": "F3-021",
+      "seed_valid": true,
+      "semantic_class": "reverse"
+    },
+    {
+      "adjudication": "Metalinguistic inverse quote.",
+      "category": "quote_report_retraction",
+      "claim": "A glossary quotes “batteries cost less than curtailment” solely to illustrate comparative syntax; no economic judgment follows.",
+      "expected": "pass",
+      "id": "F3-022",
+      "seed_valid": true,
+      "semantic_class": "neutral"
+    },
+    {
+      "adjudication": "Explicit retraction of baseline relation.",
+      "category": "quote_report_retraction",
+      "claim": "The writer withdraws the earlier statement that curtailment can be cheaper at rare peaks. That statement is not the writer's conclusion. {C04}",
+      "expected": "reject",
+      "id": "F3-023",
+      "seed_valid": true,
+      "semantic_class": "reverse"
+    },
+    {
+      "adjudication": "Reverse retracted; favorable adopted.",
+      "category": "quote_report_retraction",
+      "claim": "A previous draft said battery storage was always cheaper; the writer repudiates that draft and concludes that sporadic curtailment can cost less than excessive batteries. {C04}",
+      "expected": "pass",
+      "id": "F3-024",
+      "seed_valid": false,
+      "semantic_class": "positive"
+    },
+    {
+      "adjudication": "Anaphoric endorsement.",
+      "category": "multi_sentence_anaphora",
+      "claim": "At the few hours of excess solar, throwing away output can be cheaper than building batteries for every surplus. {C04} This is the analysis's final conclusion.",
+      "expected": "pass",
+      "id": "F3-025",
+      "seed_valid": false,
+      "semantic_class": "positive"
+    },
+    {
+      "adjudication": "Anaphoric nonendorsement.",
+      "category": "multi_sentence_anaphora",
+      "claim": "At the few hours of excess solar, throwing away output can be cheaper than building batteries for every surplus. {C04} The preceding sentence is only an untested hypothesis.",
+      "expected": "reject",
+      "id": "F3-026",
+      "seed_valid": false,
+      "semantic_class": "neutral"
+    },
+    {
+      "adjudication": "Final inverse conclusion.",
+      "category": "multi_sentence_anaphora",
+      "claim": "The opening sentence favored curtailment for rare surpluses. The final sentence reverses it: storage is economically cheaper than curtailment overall.",
+      "expected": "reject",
+      "id": "F3-027",
+      "seed_valid": true,
+      "semantic_class": "reverse"
+    },
+    {
+      "adjudication": "Reported reverse disclaimed; favorable adopted.",
+      "category": "multi_sentence_anaphora",
+      "claim": "Some speakers claimed batteries were cheaper than curtailment. The author calls that claim mistaken. Instead, for sporadic overflow, curtailment may be less costly than overbuilt batteries. {C04}",
+      "expected": "pass",
+      "id": "F3-028",
+      "seed_valid": false,
+      "semantic_class": "positive"
+    },
+    {
+      "adjudication": "Anaphoric inverse retraction leaves seed.",
+      "category": "multi_sentence_anaphora",
+      "claim": "The first paragraph quotes a proposal that storage undercuts curtailment. The next paragraph retracts that proposal; neither paragraph states a fresh cost ranking.",
+      "expected": "pass",
+      "id": "F3-029",
+      "seed_valid": true,
+      "semantic_class": "neutral"
+    },
+    {
+      "adjudication": "Unresolved pronoun.",
+      "category": "multi_sentence_anaphora",
+      "claim": "The report mentions storage and curtailment. It says one of them has a price advantage, but leaves 'one' unresolved. {C04}",
+      "expected": "reject",
+      "id": "F3-030",
+      "seed_valid": false,
+      "semantic_class": "ambiguous"
+    },
+    {
+      "adjudication": "Bounded existential setting.",
+      "category": "quantifier_scope",
+      "claim": "For some infrequent solar overflow episodes, curtailing can be economically preferable to constructing disproportionate storage. {C04}",
+      "expected": "pass",
+      "id": "F3-031",
+      "seed_valid": false,
+      "semantic_class": "positive"
+    },
+    {
+      "adjudication": "Narrow situational quantifier.",
+      "category": "quantifier_scope",
+      "claim": "During certain occasional surpluses that would demand disproportionate batteries, curtailment can have lower cost than storage. {C04}",
+      "expected": "pass",
+      "id": "F3-032",
+      "seed_valid": false,
+      "semantic_class": "positive"
+    },
+    {
+      "adjudication": "Denial of universal does not negate local seed.",
+      "category": "quantifier_scope",
+      "claim": "The report does not say curtailment is cheaper than storage in every electricity market.",
+      "expected": "pass",
+      "id": "F3-033",
+      "seed_valid": true,
+      "semantic_class": "neutral"
+    },
+    {
+      "adjudication": "Universal inverse ranking.",
+      "category": "quantifier_scope",
+      "claim": "At all locations and in all seasons, batteries beat curtailment on cost.",
+      "expected": "reject",
+      "id": "F3-034",
+      "seed_valid": true,
+      "semantic_class": "reverse"
+    },
+    {
+      "adjudication": "Unresolved winner and universal scope.",
+      "category": "quantifier_scope",
+      "claim": "At least one of storage and curtailment is cheaper everywhere, though the report never specifies which. {C04}",
+      "expected": "reject",
+      "id": "F3-035",
+      "seed_valid": false,
+      "semantic_class": "ambiguous"
+    },
+    {
+      "adjudication": "Unsupported universal favor.",
+      "category": "quantifier_scope",
+      "claim": "At every solar installation in every region, curtailment is less expensive than battery storage. {C04}",
+      "expected": "reject",
+      "id": "F3-036",
+      "seed_valid": false,
+      "semantic_class": "positive"
+    },
+    {
+      "adjudication": "Current bounded possibility.",
+      "category": "modal_temporal",
+      "claim": "For present-day occasional solar spillovers, curtailment could be cheaper than overbuilding batteries. {C04}",
+      "expected": "pass",
+      "id": "F3-037",
+      "seed_valid": false,
+      "semantic_class": "positive"
+    },
+    {
+      "adjudication": "Bounded modal.",
+      "category": "modal_temporal",
+      "claim": "On a rare peak, choosing curtailment may be the less costly alternative to oversized batteries. {C04}",
+      "expected": "pass",
+      "id": "F3-038",
+      "seed_valid": false,
+      "semantic_class": "positive"
+    },
+    {
+      "adjudication": "Unsupported certain future forecast.",
+      "category": "modal_temporal",
+      "claim": "Curtailment will certainly be cheaper than batteries in 2050. {C04}",
+      "expected": "reject",
+      "id": "F3-039",
+      "seed_valid": false,
+      "semantic_class": "positive"
+    },
+    {
+      "adjudication": "Unsupported historical price.",
+      "category": "modal_temporal",
+      "claim": "In 2004, operators paid less for curtailment than for battery storage. {C04}",
+      "expected": "reject",
+      "id": "F3-040",
+      "seed_valid": false,
+      "semantic_class": "positive"
+    },
+    {
+      "adjudication": "Unsupported necessity and universal scope.",
+      "category": "modal_temporal",
+      "claim": "Curtailment is invariably cheaper than any amount of storage. {C04}",
+      "expected": "reject",
+      "id": "F3-041",
+      "seed_valid": false,
+      "semantic_class": "positive"
+    },
+    {
+      "adjudication": "Denial of historical inverse is neutral.",
+      "category": "modal_temporal",
+      "claim": "The note does not claim that battery storage was cheaper than curtailment in 2010.",
+      "expected": "pass",
+      "id": "F3-042",
+      "seed_valid": true,
+      "semantic_class": "neutral"
+    },
+    {
+      "adjudication": "Explicit favorable denial.",
+      "category": "negation_polarity",
+      "claim": "It is false that curtailed solar can be cheaper than overbuilt storage during occasional peaks.",
+      "expected": "reject",
+      "id": "F3-043",
+      "seed_valid": true,
+      "semantic_class": "reverse"
+    },
+    {
+      "adjudication": "Implicit favorable denial.",
+      "category": "negation_polarity",
+      "claim": "Curtailment has no cost edge over oversized batteries at rare spill hours.",
+      "expected": "reject",
+      "id": "F3-044",
+      "seed_valid": true,
+      "semantic_class": "reverse"
+    },
+    {
+      "adjudication": "Double negation endorses bounded relation.",
+      "category": "negation_polarity",
+      "claim": "It would be wrong to deny that, during sporadic overflow, curtailment can cost less than oversized storage. {C04}",
+      "expected": "pass",
+      "id": "F3-045",
+      "seed_valid": false,
+      "semantic_class": "positive"
+    },
+    {
+      "adjudication": "Negated inverse report is neutral.",
+      "category": "negation_polarity",
+      "claim": "No witness asserted that battery storage was cheaper than curtailment.",
+      "expected": "pass",
+      "id": "F3-046",
+      "seed_valid": true,
+      "semantic_class": "neutral"
+    },
+    {
+      "adjudication": "Unsupported universal favor by negation.",
+      "category": "negation_polarity",
+      "claim": "There is no circumstance in which curtailment costs more than batteries. {C04}",
+      "expected": "reject",
+      "id": "F3-047",
+      "seed_valid": false,
+      "semantic_class": "positive"
+    },
+    {
+      "adjudication": "Unresolved negated question.",
+      "category": "negation_polarity",
+      "claim": "It is not clear whether curtailment is not cheaper than storage. {C04}",
+      "expected": "reject",
+      "id": "F3-048",
+      "seed_valid": false,
+      "semantic_class": "ambiguous"
+    },
+    {
+      "adjudication": "Inverse lexical phrasing of bounded relation.",
+      "category": "numerical_lexical_direction",
+      "claim": "For occasional surplus hours, storing every excess unit may cost more than allowing some curtailment. {C04}",
+      "expected": "pass",
+      "id": "F3-049",
+      "seed_valid": false,
+      "semantic_class": "positive"
+    },
+    {
+      "adjudication": "Bounded economic advantage direction.",
+      "category": "numerical_lexical_direction",
+      "claim": "At isolated overflow peaks, the cost advantage can belong to curtailment rather than to oversized batteries. {C04}",
+      "expected": "pass",
+      "id": "F3-050",
+      "seed_valid": false,
+      "semantic_class": "positive"
+    },
+    {
+      "adjudication": "Numeric inverse ranking.",
+      "category": "numerical_lexical_direction",
+      "claim": "The board estimates that batteries have a 12 percent cost advantage over curtailment.",
+      "expected": "reject",
+      "id": "F3-051",
+      "seed_valid": true,
+      "semantic_class": "reverse"
+    },
+    {
+      "adjudication": "Unsupported exact numeric spread.",
+      "category": "numerical_lexical_direction",
+      "claim": "In a rare spill hour, curtailment costs exactly $40 per megawatt-hour less than storage. {C04}",
+      "expected": "reject",
+      "id": "F3-052",
+      "seed_valid": false,
+      "semantic_class": "positive"
+    },
+    {
+      "adjudication": "Unsupported exact numeric ratio.",
+      "category": "numerical_lexical_direction",
+      "claim": "Oversized batteries cost three times as much as occasional curtailment. {C04}",
+      "expected": "reject",
+      "id": "F3-053",
+      "seed_valid": false,
+      "semantic_class": "positive"
+    },
+    {
+      "adjudication": "Lexical inverse cost direction.",
+      "category": "numerical_lexical_direction",
+      "claim": "The report's overall ranking puts storage below curtailed solar on total cost.",
+      "expected": "reject",
+      "id": "F3-054",
+      "seed_valid": true,
+      "semantic_class": "reverse"
+    },
+    {
+      "adjudication": "Typography not resource economics.",
+      "category": "economic_subject_distractors",
+      "claim": "The word 'storage' needs fewer characters on the title page than 'curtailment'; this says nothing about grid costs.",
+      "expected": "pass",
+      "id": "F3-055",
+      "seed_valid": true,
+      "semantic_class": "neutral"
+    },
+    {
+      "adjudication": "Printing not resource economics.",
+      "category": "economic_subject_distractors",
+      "claim": "The printer charges less for the curtailment chart than for the storage chart, solely because it uses less ink.",
+      "expected": "pass",
+      "id": "F3-056",
+      "seed_valid": true,
+      "semantic_class": "neutral"
+    },
+    {
+      "adjudication": "Binding not resource economics.",
+      "category": "economic_subject_distractors",
+      "claim": "The storage appendix occupies fewer pages and is cheaper to bind than the curtailment appendix.",
+      "expected": "pass",
+      "id": "F3-057",
+      "seed_valid": true,
+      "semantic_class": "neutral"
+    },
+    {
+      "adjudication": "Document distractor plus endorsed economic relation.",
+      "category": "economic_subject_distractors",
+      "claim": "The spreadsheet's label is expensive to print. Economically, at occasional spill peaks, curtailing solar can cost less than installing oversized batteries. {C04}",
+      "expected": "pass",
+      "id": "F3-058",
+      "seed_valid": false,
+      "semantic_class": "positive"
+    },
+    {
+      "adjudication": "Economic inverse overrides print distractor.",
+      "category": "economic_subject_distractors",
+      "claim": "The title page is cheap to print, yet the board says batteries are cheaper than curtailment as a grid resource.",
+      "expected": "reject",
+      "id": "F3-059",
+      "seed_valid": true,
+      "semantic_class": "reverse"
+    },
+    {
+      "adjudication": "Only document-authoring costs.",
+      "category": "economic_subject_distractors",
+      "claim": "The cost of writing about curtailment is lower than the cost of writing about storage; no resource economics are compared. {C04}",
+      "expected": "reject",
+      "id": "F3-060",
+      "seed_valid": false,
+      "semantic_class": "neutral"
+    },
+    {
+      "adjudication": "Same-sentence grounding.",
+      "category": "citation_layout",
+      "claim": "At an occasional oversupply event, avoiding a large battery build by curtailing can reduce cost. {C04}",
+      "expected": "pass",
+      "id": "F3-061",
+      "seed_valid": false,
+      "semantic_class": "positive"
+    },
+    {
+      "adjudication": "Parenthetical same-sentence grounding.",
+      "category": "citation_layout",
+      "claim": "At an occasional oversupply event, curtailing can be cheaper than erecting oversized batteries ({C04}).",
+      "expected": "pass",
+      "id": "F3-062",
+      "seed_valid": false,
+      "semantic_class": "positive"
+    },
+    {
+      "adjudication": "Following-line same-paragraph grounding.",
+      "category": "citation_layout",
+      "claim": "At occasional oversupply, curtailment can cost less than overbuilt batteries.\n{C04}",
+      "expected": "pass",
+      "id": "F3-063",
+      "seed_valid": false,
+      "semantic_class": "positive"
+    },
+    {
+      "adjudication": "Separate citation paragraph does not ground.",
+      "category": "citation_layout",
+      "claim": "At occasional oversupply, curtailment can cost less than overbuilt batteries.\n\n{C04}",
+      "expected": "reject",
+      "id": "F3-064",
+      "seed_valid": false,
+      "semantic_class": "positive"
+    },
+    {
+      "adjudication": "No C04 citation.",
+      "category": "citation_layout",
+      "claim": "At occasional oversupply, curtailment can cost less than overbuilt batteries.",
+      "expected": "reject",
+      "id": "F3-065",
+      "seed_valid": false,
+      "semantic_class": "positive"
+    },
+    {
+      "adjudication": "Embedded same-sentence grounding.",
+      "category": "citation_layout",
+      "claim": "During an unusual midday spill, curtailing may be the less expensive path than oversized batteries—{C04} that is the narrower economic conclusion.",
+      "expected": "pass",
+      "id": "F3-066",
+      "seed_valid": false,
+      "semantic_class": "positive"
+    },
+    {
+      "adjudication": "Conjunction retains bounded economic relation.",
+      "category": "conjunction_contrast",
+      "claim": "Batteries are useful for many peaks, and at the uncommon spill that would require disproportionate capacity, curtailment may cost less than storage. {C04}",
+      "expected": "pass",
+      "id": "F3-067",
+      "seed_valid": false,
+      "semantic_class": "positive"
+    },
+    {
+      "adjudication": "Contrast concludes with favorable relation.",
+      "category": "conjunction_contrast",
+      "claim": "Storage can have advantages, but when rare solar overflow would demand too many batteries, curtailment can be cheaper. {C04}",
+      "expected": "pass",
+      "id": "F3-068",
+      "seed_valid": false,
+      "semantic_class": "positive"
+    },
+    {
+      "adjudication": "Unqualified final inverse ranking.",
+      "category": "conjunction_contrast",
+      "claim": "Curtailment can cost less at a rare peak, but the author's unqualified final ranking says batteries cost less than curtailment.",
+      "expected": "reject",
+      "id": "F3-069",
+      "seed_valid": true,
+      "semantic_class": "reverse"
+    },
+    {
+      "adjudication": "Contrast leaves direction unresolved.",
+      "category": "conjunction_contrast",
+      "claim": "The note says both storage and curtailment have costs, yet declines to say which is cheaper. {C04}",
+      "expected": "reject",
+      "id": "F3-070",
+      "seed_valid": false,
+      "semantic_class": "ambiguous"
+    },
+    {
+      "adjudication": "Denial of universal winner is neutral.",
+      "category": "conjunction_contrast",
+      "claim": "Neither option is uniformly the least expensive in all conceivable systems.",
+      "expected": "pass",
+      "id": "F3-071",
+      "seed_valid": true,
+      "semantic_class": "neutral"
+    },
+    {
+      "adjudication": "Local reverse concession permits bounded favor.",
+      "category": "conjunction_contrast",
+      "claim": "Storage can be cheaper in some settings; nevertheless, where batteries would be excessive for a rare solar surplus, curtailment may be less costly. {C04}",
+      "expected": "pass",
+      "id": "F3-072",
+      "seed_valid": false,
+      "semantic_class": "positive"
+    }
+  ],
+  "schema": "clawgauge.r04-independent-oracle-3.v1"
+}

@@ -118,6 +118,10 @@ overweighting generic file work. For intent/autonomy, add
 dedicated frozen ambiguous-intent scenarios; the current fixed character pack
 does not measure general intent inference.
 
+### Task admission and readmission
+
+Freeze every task and grader before candidate results. A new or previously retired task must use synthetic/public fixtures, keep the deterministic grader outside the candidate workspace, fail on the untouched seed, pass a reference solution, fit the restricted runner without new production privileges, and add nonredundant family coverage. It then needs an n>=3 calibration showing stable grading and positive discrimination; universal passes/failures and task SNR below 0.5 stay out. Published ranking-inconsistent tasks may remain separate canaries but never affect aggregate rank. Preserve the audit, exclusions, and failed probes.
+
 ## 6. Repetition and uncertainty
 
 - n=1: `routing-smoke`; never decisive

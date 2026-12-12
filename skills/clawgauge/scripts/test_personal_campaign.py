@@ -216,6 +216,18 @@ with tempfile.TemporaryDirectory(prefix="clawgauge-tests-") as raw:
     manifest_path.write_text(json.dumps(data))
     assert campaign.execution_blockers(loaded, evidence) == []
 
+    # A model-scoped Claude Code backend must not become a harness adapter.
+    invalid_runtime_adapter = json.loads(json.dumps(data))
+    invalid_runtime_adapter["routes"][0]["adapter"] = "claude-cli"
+    manifest_path.write_text(json.dumps(invalid_runtime_adapter))
+    try:
+        campaign.load_manifest(manifest_path)
+    except ValueError as exc:
+        assert "openclaw adapter" in str(exc)
+    else:
+        raise AssertionError("claude-cli runtime was accepted as a campaign adapter")
+    manifest_path.write_text(json.dumps(data))
+
     denied_manifest = json.loads(json.dumps(data))
     denied_manifest["pass_env"] = ["OPENCLAW_GATEWAY_TOKEN"]
     manifest_path.write_text(json.dumps(denied_manifest))
@@ -343,6 +355,16 @@ with tempfile.TemporaryDirectory(prefix="clawgauge-tests-") as raw:
     }
     base_spec["cell_sha256"] = worker.object_sha256(base_spec["cell_contract"])
     worker.validate_spec(base_spec)
+
+    # Claude Code's model-scoped runtime is not a ClawBench harness adapter.
+    invalid_adapter = dict(base_spec)
+    invalid_adapter["adapter"] = "claude-cli"
+    try:
+        worker.validate_spec(invalid_adapter)
+    except ValueError as exc:
+        assert "openclaw adapter" in str(exc)
+    else:
+        raise AssertionError("claude-cli runtime was accepted as a harness adapter")
 
     for bad_url in (
         "ws://localhost:18789",
@@ -486,18 +508,85 @@ with tempfile.TemporaryDirectory(prefix="clawgauge-tests-") as raw:
     full = subprocess.run(
         [sys.executable, str(ROOT / "run_personal_campaign.py"), "--manifest", str(full_manifest_path),
          "--run-dir", str(full_run), "--execute", "--armed"],
-        env=full_env, capture_output=True, text=True, timeout=30,
+        # Test-only deadline for 18 serialized cells plus lifecycle teardown.
+        env=full_env, capture_output=True, text=True, timeout=120,
     )
     assert full.returncode == 0, (full.stdout, full.stderr)
     supervisors = sorted((full_run / "cells").glob("*/supervisor-receipt.json"))
     workers = sorted((full_run / "cells").glob("*/worker-receipt.json"))
     assert len(supervisors) == len(workers) == 18
     assert all(json.loads(path.read_text())["exit_code"] == 0 for path in supervisors)
+    assert all(json.loads(path.read_text())["score_eligible"] is True for path in supervisors)
+    assert all(json.loads(path.read_text())["diagnostic_only"] is False for path in supervisors)
+    assert all(json.loads(path.read_text())["usage"]["billed_cost_usd"] is None for path in workers + supervisors)
+    assert all(json.loads(path.read_text())["cell_id"] == json.loads(path.read_text())["cell_sha256"]
+               for path in workers + supervisors)
+    assert all(json.loads(path.read_text())["telemetry_valid"] is True
+               and json.loads(path.read_text())["completion"] == "complete"
+               for path in workers + supervisors)
     campaign_receipt = json.loads((full_run / "campaign-receipt.json").read_text())
-    assert campaign_receipt == {"attempted_cells": 18, "campaign_timed_out": False, "failed_cells": 0, "runtime_root_removed": True}
+    assert all(campaign_receipt[key] == value for key, value in {
+        "attempted_cells": 18, "campaign_timed_out": False,
+        "failed_cells": 0, "runtime_root_removed": True,
+    }.items())
+    assert campaign_receipt["usage"]["output_tokens"] == 126
+    assert campaign_receipt["usage"]["input_tokens"] is None
+    assert campaign_receipt["usage"]["billed_cost_usd"] is None
+    assert campaign_receipt["usage"]["coverage"]["output_tokens"]["observed_cells"] == 18
+    assert len(set(campaign_receipt["usage"]["cell_ids"])) == 18
+    assert campaign_receipt["usage"]["invalid_cell_ids"] == []
+    assert campaign_receipt["telemetry_error"] is None
     assert not (fake_shellbench / ".clawbench").exists()
     assert not (fake_shellbench / "results").exists()
     assert all("--profile" not in json.loads(path.with_name("cell.json").read_text())["gateway_command"] for path in supervisors)
+
+    # Simulate cleanup returning 70 after one complete worker receipt was written.
+    postexit_run = temp / "postreceipt-cleanup-failure"
+    postexit_run.mkdir()
+    postexit_config = postexit_run / "prepared-openclaw.json"
+    postexit_config.write_bytes(full_config.read_bytes())
+    postexit_manifest = json.loads(json.dumps(full_manifest))
+    postexit_manifest["gateway"]["config_source"] = str(postexit_config)
+    postexit_manifest_path = temp / "postreceipt-cleanup-failure.json"
+    postexit_manifest_path.write_text(json.dumps(postexit_manifest))
+    real_execute = campaign.execute_process_group
+    prior_argv = sys.argv
+    calls = [0]
+
+    def simulated_postreceipt_exit(*args, **kwargs):
+        code, timed_out, duration = real_execute(*args, **kwargs)
+        assert code == 0 and not timed_out
+        worker_receipt_path = kwargs["log_path"].parent / "worker-receipt.json"
+        assert json.loads(worker_receipt_path.read_text())["completion"] == "complete"
+        calls[0] += 1
+        return (70 if calls[0] == 1 else code), timed_out, duration
+
+    try:
+        campaign.execute_process_group = simulated_postreceipt_exit
+        sys.argv = ["run_personal_campaign.py", "--manifest", str(postexit_manifest_path),
+                    "--run-dir", str(postexit_run), "--execute", "--armed"]
+        postexit_code = campaign.main()
+    finally:
+        campaign.execute_process_group = real_execute
+        sys.argv = prior_argv
+    assert postexit_code == 1 and calls[0] == 18
+    postexit_supervisors = [json.loads(path.read_text())
+                            for path in (postexit_run / "cells").glob("*/supervisor-receipt.json")]
+    assert len(postexit_supervisors) == 18
+    failed_supervisor = next(item for item in postexit_supervisors if item["exit_code"] == 70)
+    assert failed_supervisor["telemetry_valid"] is False
+    assert failed_supervisor["completion"] == "failed"
+    assert failed_supervisor["score_eligible"] is False
+    assert failed_supervisor["diagnostic_only"] is True
+    assert failed_supervisor["usage"]["output_tokens"] == 7
+    postexit_receipt = json.loads((postexit_run / "campaign-receipt.json").read_text())
+    assert postexit_receipt["usage"]["output_tokens"] is None
+    assert postexit_receipt["usage"]["observed_subtotals"]["output_tokens"] == 119
+    assert postexit_receipt["usage"]["diagnostic_observed_subtotals"]["output_tokens"] == 7
+    assert postexit_receipt["usage"]["coverage"]["output_tokens"]["observed_cells"] == 17
+    assert len(postexit_receipt["usage"]["invalid_cell_ids"]) == 1
+    assert postexit_receipt["telemetry_error"] == "incomplete-or-invalid-cell-telemetry"
+
     comparison_json = full_run / "comparison.json"
     comparison_md = full_run / "comparison.md"
     analyzed = subprocess.run(
@@ -705,9 +794,19 @@ with tempfile.TemporaryDirectory(prefix="clawgauge-tests-") as raw:
     partial_workers = sorted((partial_run / "cells").glob("*/worker-receipt.json"))
     assert len(partial_supervisors) == 18, (len(partial_supervisors), partial.stdout, partial.stderr)
     assert sum(json.loads(path.read_text())["exit_code"] != 0 for path in partial_supervisors) == 3
+    assert all(json.loads(path.read_text())["score_eligible"] is False
+               for path in partial_supervisors if json.loads(path.read_text())["exit_code"] != 0)
+    assert all(json.loads(path.read_text())["completion"] == "failed"
+               for path in partial_supervisors if json.loads(path.read_text())["exit_code"] != 0)
     assert len(partial_workers) == 15
     partial_receipt = json.loads((partial_run / "campaign-receipt.json").read_text())
     assert partial_receipt["attempted_cells"] == 18 and partial_receipt["failed_cells"] == 3
+    assert partial_receipt["usage"]["output_tokens"] is None
+    assert partial_receipt["usage"]["billed_cost_usd"] is None
+    assert partial_receipt["usage"]["observed_subtotals"]["output_tokens"] == 105
+    assert partial_receipt["usage"]["coverage"]["output_tokens"]["observed_cells"] == 15
+    assert len(set(partial_receipt["usage"]["cell_ids"])) == 18
+    assert len(partial_receipt["usage"]["invalid_cell_ids"]) == 3
     partial_json = temp / "partial-comparison.json"
     partial_md = temp / "partial-comparison.md"
     partial_analysis = subprocess.run(

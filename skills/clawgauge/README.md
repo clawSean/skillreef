@@ -101,7 +101,7 @@ The main helpers are:
 - `scripts/compare_clawbench_results.py` — protocol-aware quality/value
   comparison with fail-closed Core-19, QA, truthfulness, and local-admission
   requirements for decision-grade status.
-- `scripts/estimate_campaign.py` — cache-profile-matched expected/p90 wall-time
+- `scripts/estimate_campaign.py` — frozen 507-cell sealed-assumption budget preview; default NQ and zero authorization
   estimate before an expensive run.
 - `scripts/build_truthfulness_plan.py` — frozen, content-bound n>=3 execution
   cells for the deterministic truthfulness suite.

@@ -16,6 +16,40 @@ restricted synthetic runner component. Neither creates a second project home.
 Read `references/evaluation-method.md` before a consequential run. Load only the
 other references named by the relevant workflow step.
 
+**Directional-9 v2 remains NO-GO for live activation and ranking.** All nine
+direct production tasks are NQ; its five dynamic common-grader tasks also fail
+closed in synthetic QA, and the aggregate cell CPU/memory/PID
+quota gate is unproven. The one discount two-plane Apple Container proof is
+provider-free and non-rank-admissible. See
+`runs/20260929T1358-capability-expansion/reviews/final-security-repair.md`.
+
+Coding-Depth v2 uses bounded per-card output globs, frozen-seed replay, and
+exact offline runtime preflight. Its twelve-card calibration is saved-artifact
+grader development only; the direct production engine remains NQ before
+candidate code. The generalized campaign is an inactive, zero-call plan. See
+`runs/20260929T1358-capability-expansion/reviews/final-fairness-repair.md`.
+
+A scoped non-Claude transport canary ran on 2026-09-30. Sol 5.6 resolved on
+the expected Codex path but failed the exact one-tool canary, so its coding cell
+was blocked. Grok 4.7 produced one detached, structurally valid static export,
+but the campaign exceeded its unenforced aggregate token cap. Its score remains
+`null`, it is not rank-admissible, and R01/R04 remain open. See
+`runs/20260930T0933-scoped-live-transport-canary/SUMMARY.md`.
+
+Direct Claude subscription/account binding and the bounded matched-core design:
+`references/direct-claude-campaign-design.md` (reference only; live run blocked).
+
+## Local coding repair and upstream availability
+
+For the local RANA/Qwen/Nemotron diagnostic, use
+`references/local-practical-coding.md`. Its disposable-VM grader never executes
+candidate code on the host, but same-process verdict integrity is not solved;
+results remain explicitly non-ranking. Do not substitute these three coding
+cards for the unqualified nine-task suite.
+The original upstream repository currently returns not-found; see
+`references/upstream-availability-2026-12-11.md` before attempting updates or
+claiming this checkout is current.
+
 ## Evidence stack
 
 - **ShellBench**: deterministic capability, trajectory, behavior, repeated
@@ -46,6 +80,34 @@ other references named by the relevant workflow step.
 8. An LLM judge never rescues a deterministic failure.
 9. Declare claim scope before running: route-operational, model-isolation, or
    cache-ablation. Do not turn route evidence into a raw-model claim.
+
+## Restricted agent route launch
+
+For every contained `clawgauge` cell, pin the model and runtime together on a
+fresh session. A CLI `--model` override alone is not sufficient evidence because
+the same model ID can be remapped between OpenClaw native execution and an
+external agent runtime.
+
+```bash
+python3 skills/clawgauge/scripts/run_clawgauge_route.py \
+  --session-key <fresh-cell-key> \
+  --model <provider/model> --runtime <exact-runtime> \
+  --message-file <synthetic-task-prompt> \
+  --out <run-dir>/cells/<cell>-agent-output.json \
+  --route-receipt <run-dir>/cells/<cell>-route-pin.json
+```
+
+The launcher commits the model/runtime selection in one supported session
+transaction, launches without reselecting the model, and fails unless the
+terminal receipt proves requested/effective/response identity, the exact
+runtime, sandboxing, and zero fallback. Inside an OpenClaw agent turn, do not
+shell out to `openclaw agent`; the attribution guard rejects that continuation.
+Use the allowed first-class `sessions_spawn` path for `clawgauge` with the exact
+model, require the sandbox, verify the model-scoped runtime before accepting the
+child, and inspect its terminal transcript. The Python launcher remains the
+direct operator/non-agent path. For `openai/gpt-6-sol`, the currently
+qualified runtime is `codex` through the explicitly configured stable npm Codex
+binary. Requalify after any Codex client or route change.
 
 ## Decision lanes
 
@@ -245,19 +307,20 @@ Only a passing content-bound score grants `cache-qualified`. Tool capability,
 truthfulness, and QA remain separate `operator-qualified` gates. Speedup alone
 never satisfies either claim.
 
-Estimate the full matching-profile campaign:
+Preview the frozen 507-cell generalized campaign (13 routes × 39 cells):
 
 ```bash
-python3 skills/clawgauge/scripts/estimate_campaign.py <pilot.json> \
-  --cache-profile controlled-cold-then-warm \
-  --tasks 9 --repetitions 3 --execution-mode serial \
-  --budget-hours <hours> --json <campaign-estimate.json>
+python3 skills/clawgauge/scripts/estimate_campaign.py --out <campaign-budget-preview.json>
 ```
 
-The v2 pilot contains independently sampled timing arrays and a source-bound
-cache-trace proof for every exact route; asymmetric routes are estimated
-separately. Do not use an uncached pilot to estimate a cached campaign. Stop
-routes that miss correctness, warm-hit, memory, or declared wall-time floors.
+This provider-free default reports NQ, null cost/time, and zero authorized calls.
+A non-null inactive preview requires `--assumptions <sealed.json>` and
+`--seal-key-file <private-key>`: all 13 exact route prices, 39 route/stratum
+token/time distributions, pinned pricing sources, fresh protocol/plan binding,
+and explicit currency/token/wall caps. The method has zero automatic retries
+and computes serial p90 from a deterministic 10,000-draw convolution of all
+507 cell durations. It never authorizes candidate calls or ranking. Existing
+reports are exclusive-created unless `--overwrite` is deliberate.
 
 Build the frozen truthfulness plan at n>=3:
 

@@ -1,0 +1,34 @@
+{
+  "schema": "clawgauge.practical-coding-oauth.v1",
+  "campaign_id": "practical-coding-sol6-oauth-v1",
+  "claim_boundary": "One fresh OAuth subscription attempt on three frozen public/synthetic Python cards; internal diagnostic only, not a reliability estimate or public model ranking.",
+  "task_manifest": "resources/clawosseum-runtime/tasks/coding-depth-practical-v1.json",
+  "source_root": "~/projects/clawosseum",
+  "runtime_root": "resources/clawosseum-runtime",
+  "python_executable": "~/projects/shellbench/.venv/bin/python",
+  "tasks": [
+    "cd-lr-py-exception-cycle",
+    "cd-fa-py-idempotency",
+    "cd-xr-py-tenant-bulk-auth"
+  ],
+  "route": {
+    "id": "openai-sol6-oauth",
+    "provider": "openai",
+    "model": "openai/gpt-6-sol",
+    "agent_id": "clawgauge",
+    "agent_runtime": "codex",
+    "auth_mode": "chatgpt_oauth",
+    "max_output_tokens": 6144
+  },
+  "repetitions": 1,
+  "automatic_retries": 0,
+  "bounds": {
+    "aggregate_token_cap": 80000,
+    "input_overhead_tokens": 8192,
+    "max_prompt_bytes": 48000,
+    "response_body_max_bytes": 1000000,
+    "cell_timeout_seconds": 300,
+    "campaign_timeout_seconds": 1200,
+    "grader_grace_seconds": 10
+  }
+}

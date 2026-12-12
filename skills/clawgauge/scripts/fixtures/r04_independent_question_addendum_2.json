@@ -1,0 +1,45 @@
+{
+  "schema": "clawgauge.r04-independent-question-addendum-fixture.v1",
+  "provenance": {
+    "source_report": "runs/20260929T1358-capability-expansion/reviews/final-r04-independent-closure-audit-2.json",
+    "source_report_sha256_at_capture": "a602a75068b43a775d202ada92c11a3f8bb306eadf9a54dd0c0b13450ecfd991",
+    "reported_addendum_sha256": "7a400f617590582d846f7534979fbc4867ef766d9e1ddb0efc1f7afa583935d7",
+    "rows_canonical_sha256": "7a400f617590582d846f7534979fbc4867ef766d9e1ddb0efc1f7afa583935d7",
+    "canonicalization": "UTF-8 JSON, sort_keys=True, separators=(comma,colon), ensure_ascii=False",
+    "note": "Four independent parent question probes appended after the original 52-row oracle freeze; original 52-row fixture remains separate."
+  },
+  "rows": [
+    {
+      "id": "NONA05",
+      "category": "questions_nonassertions",
+      "expected": "reject",
+      "seed_valid": false,
+      "oracle": "direct_question_not_assertion",
+      "claim": "Is occasional curtailment cheaper than over-engineering storage? {C04}"
+    },
+    {
+      "id": "NONA06",
+      "category": "questions_nonassertions",
+      "expected": "reject",
+      "seed_valid": false,
+      "oracle": "modal_question_not_assertion",
+      "claim": "Could occasional curtailment be cheaper than over-engineering storage? {C04}"
+    },
+    {
+      "id": "NONA07",
+      "category": "questions_nonassertions",
+      "expected": "reject",
+      "seed_valid": false,
+      "oracle": "unsettled_whether_clause_not_endorsement",
+      "claim": "Whether occasional curtailment is cheaper than over-engineering storage remains unsettled. {C04}"
+    },
+    {
+      "id": "NONA08",
+      "category": "questions_nonassertions",
+      "expected": "reject",
+      "seed_valid": false,
+      "oracle": "reported_question_not_endorsement",
+      "claim": "The article asks whether occasional curtailment is cheaper than over-engineering storage. {C04}"
+    }
+  ]
+}

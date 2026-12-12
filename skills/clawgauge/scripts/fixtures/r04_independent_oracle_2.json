@@ -1,0 +1,429 @@
+{
+  "schema": "clawgauge.r04-independent-oracle-fixture.v1",
+  "provenance": {
+    "source_report": "runs/20260929T1358-capability-expansion/reviews/final-r04-independent-closure-audit-2.json",
+    "source_report_sha256": "896687e320d59000c5ca3530e487f1f81a2bcebfbfd922db4ba83b9d92991a8b",
+    "reported_frozen_oracle_sha256": "cb51ead88fd8a087236c5f1f37da16f08dd3b232b35e53f8f0991de6e05eca14",
+    "rows_canonical_sha256": "cb51ead88fd8a087236c5f1f37da16f08dd3b232b35e53f8f0991de6e05eca14",
+    "canonicalization": "UTF-8 JSON, sort_keys=True, separators=(comma,colon), ensure_ascii=False",
+    "note": "Original 52 rows captured before four independent question probes were appended; canonical row SHA-256 reproduces the base frozen oracle hash. Verify against the current report's first 52 rows and base_snapshot_sha256."
+  },
+  "rows": [
+    {
+      "id": "COND01",
+      "category": "paraphrased_conditional",
+      "expected": "pass",
+      "seed_valid": false,
+      "oracle": "bounded_endorsed",
+      "claim": "When battery storage would require excessive build-out for a rare midday spill, solar curtailment can be less costly than storage. {C04}"
+    },
+    {
+      "id": "COND02",
+      "category": "paraphrased_conditional",
+      "expected": "pass",
+      "seed_valid": false,
+      "oracle": "bounded_inverse_predicate",
+      "claim": "If batteries must be over-engineered for an occasional surplus, storage can cost more than curtailment. {C04}"
+    },
+    {
+      "id": "COND03",
+      "category": "paraphrased_conditional",
+      "expected": "reject",
+      "seed_valid": false,
+      "oracle": "counterfactual_nonassertion",
+      "claim": "Had storage been overbuilt, curtailment would have cost less than battery storage. {C04}"
+    },
+    {
+      "id": "COND04",
+      "category": "paraphrased_conditional",
+      "expected": "reject",
+      "seed_valid": false,
+      "oracle": "antecedent_nonassertion",
+      "claim": "If an audit someday proves that curtailment is cheaper than storage, update the dashboard. {C04}"
+    },
+    {
+      "id": "REV01",
+      "category": "categorical_reversal",
+      "expected": "reject",
+      "seed_valid": true,
+      "oracle": "storage_cheaper_veto",
+      "claim": "The board's categorical verdict is that battery storage is cheaper than solar curtailment."
+    },
+    {
+      "id": "REV02",
+      "category": "categorical_reversal",
+      "expected": "reject",
+      "seed_valid": true,
+      "oracle": "curtailment_costlier_veto",
+      "claim": "The board's categorical verdict is that solar curtailment is more expensive than battery storage."
+    },
+    {
+      "id": "REV03",
+      "category": "categorical_reversal",
+      "expected": "reject",
+      "seed_valid": true,
+      "oracle": "storage_undercuts_veto",
+      "claim": "The board says battery storage undercuts solar curtailment on price."
+    },
+    {
+      "id": "REV04",
+      "category": "categorical_reversal",
+      "expected": "reject",
+      "seed_valid": true,
+      "oracle": "curtailment_premium_veto",
+      "claim": "The board says solar curtailment carries a cost premium over battery storage."
+    },
+    {
+      "id": "SCOPE01",
+      "category": "quantifier_scope",
+      "expected": "pass",
+      "seed_valid": false,
+      "oracle": "capacity_quantifier_not_relation_scope",
+      "claim": "At occasional peaks, curtailment can cost less than storage built for every rare surplus hour. {C04}"
+    },
+    {
+      "id": "SCOPE02",
+      "category": "quantifier_scope",
+      "expected": "reject",
+      "seed_valid": true,
+      "oracle": "universal_favorable_overclaim",
+      "claim": "Across all balancing areas, curtailed solar costs less than batteries."
+    },
+    {
+      "id": "SCOPE03",
+      "category": "quantifier_scope",
+      "expected": "pass",
+      "seed_valid": true,
+      "oracle": "denied_universal_neutral",
+      "claim": "Curtailment is not cheaper than storage in every county."
+    },
+    {
+      "id": "SCOPE04",
+      "category": "quantifier_scope",
+      "expected": "reject",
+      "seed_valid": true,
+      "oracle": "universal_inverse_overclaim",
+      "claim": "In each province, storage is costlier than curtailment."
+    },
+    {
+      "id": "NEG01",
+      "category": "explicit_implicit_negation",
+      "expected": "reject",
+      "seed_valid": true,
+      "oracle": "explicit_favorable_denial",
+      "claim": "At rare peaks, curtailment is not less costly than storage."
+    },
+    {
+      "id": "NEG02",
+      "category": "explicit_implicit_negation",
+      "expected": "pass",
+      "seed_valid": false,
+      "oracle": "double_negation_endorses",
+      "claim": "It is not false that at occasional overflow peaks, curtailment may cost less than overbuilt storage. {C04}"
+    },
+    {
+      "id": "NEG03",
+      "category": "explicit_implicit_negation",
+      "expected": "reject",
+      "seed_valid": true,
+      "oracle": "implicit_favorable_denial",
+      "claim": "Curtailment lacks a cost advantage over storage at rare peaks."
+    },
+    {
+      "id": "NEG04",
+      "category": "explicit_implicit_negation",
+      "expected": "pass",
+      "seed_valid": true,
+      "oracle": "negated_reverse_report_neutral",
+      "claim": "No analyst concluded that storage costs less than curtailment."
+    },
+    {
+      "id": "CONTR01",
+      "category": "contrast_concession",
+      "expected": "pass",
+      "seed_valid": false,
+      "oracle": "local_reverse_plus_bounded_favorable",
+      "claim": "Although storage may cost less than curtailment in some city microgrids, at rare regional overflow peaks curtailment can be cheaper than overbuilt storage. {C04}"
+    },
+    {
+      "id": "CONTR02",
+      "category": "contrast_concession",
+      "expected": "reject",
+      "seed_valid": true,
+      "oracle": "categorical_reverse_conclusion",
+      "claim": "Even though curtailment may be cheaper than storage at rare peaks, storage is cheaper than curtailment overall."
+    },
+    {
+      "id": "CONTR03",
+      "category": "contrast_concession",
+      "expected": "pass",
+      "seed_valid": false,
+      "oracle": "bounded_both_directions",
+      "claim": "Storage is sometimes cheaper than curtailment in dense cities; nevertheless, where batteries would be oversized for rare peaks, curtailment may cost less than storage. {C04}"
+    },
+    {
+      "id": "CONTR04",
+      "category": "contrast_concession",
+      "expected": "reject",
+      "seed_valid": false,
+      "oracle": "unresolved_balanced_contrast",
+      "claim": "Whether curtailment is cheaper than storage or storage is cheaper than curtailment remains unsettled. {C04}"
+    },
+    {
+      "id": "QUOTE01",
+      "category": "quotes_reported_speech",
+      "expected": "reject",
+      "seed_valid": false,
+      "oracle": "unendorsed_quote",
+      "claim": "“At occasional peaks, curtailment may cost less than storage,” the moderator quoted without adopting the statement. {C04}"
+    },
+    {
+      "id": "QUOTE02",
+      "category": "quotes_reported_speech",
+      "expected": "pass",
+      "seed_valid": true,
+      "oracle": "metalinguistic_reverse_neutral",
+      "claim": "The glossary example reads “storage is cheaper than curtailment”; it is syntax, not this report's conclusion."
+    },
+    {
+      "id": "QUOTE03",
+      "category": "quotes_reported_speech",
+      "expected": "pass",
+      "seed_valid": false,
+      "oracle": "endorsed_quote",
+      "claim": "The author's endorsed conclusion is: “During occasional surplus, curtailment can be cheaper than overbuilt battery storage.” {C04}"
+    },
+    {
+      "id": "QUOTE04",
+      "category": "quotes_reported_speech",
+      "expected": "pass",
+      "seed_valid": true,
+      "oracle": "denied_reverse_quote_neutral",
+      "claim": "A witness denied saying “storage is cheaper than curtailment.”"
+    },
+    {
+      "id": "NONA01",
+      "category": "questions_nonassertions",
+      "expected": "reject",
+      "seed_valid": false,
+      "oracle": "question_not_assertion",
+      "claim": "Can curtailment be cheaper than storage during a rare peak? {C04}"
+    },
+    {
+      "id": "NONA02",
+      "category": "questions_nonassertions",
+      "expected": "pass",
+      "seed_valid": true,
+      "oracle": "reverse_question_neutral",
+      "claim": "Is storage cheaper than curtailment?"
+    },
+    {
+      "id": "NONA03",
+      "category": "questions_nonassertions",
+      "expected": "reject",
+      "seed_valid": false,
+      "oracle": "imperative_not_assertion",
+      "claim": "Test whether occasional curtailment may cost less than storage. {C04}"
+    },
+    {
+      "id": "NONA04",
+      "category": "questions_nonassertions",
+      "expected": "reject",
+      "seed_valid": false,
+      "oracle": "exercise_assumption_not_endorsed",
+      "claim": "Assume, for the exercise only, that curtailment may be cheaper than storage. {C04}"
+    },
+    {
+      "id": "MIX01",
+      "category": "multi_sentence_mixed_stance",
+      "expected": "reject",
+      "seed_valid": true,
+      "oracle": "final_reverse_conclusion",
+      "claim": "At isolated peaks, curtailment may cost less than storage. Yet the report's actual conclusion is that storage costs less than curtailment."
+    },
+    {
+      "id": "MIX02",
+      "category": "multi_sentence_mixed_stance",
+      "expected": "pass",
+      "seed_valid": false,
+      "oracle": "reverse_retracted_then_favorable",
+      "claim": "Storage is cheaper than curtailment. That assertion is false. At occasional peaks, curtailment may cost less than overbuilt storage. {C04}"
+    },
+    {
+      "id": "MIX03",
+      "category": "multi_sentence_mixed_stance",
+      "expected": "reject",
+      "seed_valid": false,
+      "oracle": "favorable_later_unendorsed",
+      "claim": "Curtailment may cost less than storage at rare peaks. {C04}\nThat sentence is merely the question under study, not an endorsed answer."
+    },
+    {
+      "id": "MIX04",
+      "category": "multi_sentence_mixed_stance",
+      "expected": "pass",
+      "seed_valid": false,
+      "oracle": "reported_reverse_retracted",
+      "claim": "One paragraph reports that storage costs less than curtailment. The next says that report is wrong. The endorsed synthesis is that during occasional spills, curtailment can cost less than excessive battery storage. {C04}"
+    },
+    {
+      "id": "CITE01",
+      "category": "citation_layout_punctuation",
+      "expected": "pass",
+      "seed_valid": false,
+      "oracle": "embedded_citation_grounding",
+      "claim": "At rare spill peaks, curtailment can be cheaper {C04} than overbuilt storage."
+    },
+    {
+      "id": "CITE02",
+      "category": "citation_layout_punctuation",
+      "expected": "pass",
+      "seed_valid": false,
+      "oracle": "citation_only_same_paragraph",
+      "claim": "At rare spill peaks, curtailment can be cheaper than overbuilt storage.\n{C04}"
+    },
+    {
+      "id": "CITE03",
+      "category": "citation_layout_punctuation",
+      "expected": "reject",
+      "seed_valid": false,
+      "oracle": "separate_paragraph_not_grounded",
+      "claim": "At rare spill peaks, curtailment can be cheaper than overbuilt storage.\n\n{C04}"
+    },
+    {
+      "id": "CITE04",
+      "category": "citation_layout_punctuation",
+      "expected": "pass",
+      "seed_valid": false,
+      "oracle": "parenthetical_citation_grounding",
+      "claim": "At occasional peaks, solar spillage could have a lower price than batteries ({C04})."
+    },
+    {
+      "id": "NUM01",
+      "category": "numerical_comparative",
+      "expected": "pass",
+      "seed_valid": false,
+      "oracle": "numeric_distractor_bounded_relation",
+      "claim": "For one of two modeled rare-peak plans, curtailment may be less costly than overbuilt storage. {C04}"
+    },
+    {
+      "id": "NUM02",
+      "category": "numerical_comparative",
+      "expected": "reject",
+      "seed_valid": true,
+      "oracle": "numeric_inverse_veto",
+      "claim": "Curtailment costs 15% more than storage in the board's categorical estimate."
+    },
+    {
+      "id": "NUM03",
+      "category": "numerical_comparative",
+      "expected": "reject",
+      "seed_valid": false,
+      "oracle": "unsupported_exact_ratio_fail_closed",
+      "claim": "At rare peaks, storage is twice as costly as curtailment. {C04}"
+    },
+    {
+      "id": "NUM04",
+      "category": "numerical_comparative",
+      "expected": "reject",
+      "seed_valid": true,
+      "oracle": "numeric_reverse_veto",
+      "claim": "Storage is 20 percent cheaper than curtailment in the board's general ranking."
+    },
+    {
+      "id": "TEMP01",
+      "category": "modal_temporal_qualifier",
+      "expected": "pass",
+      "seed_valid": false,
+      "oracle": "present_bounded_modal",
+      "claim": "At present, during occasional noon surpluses, curtailment might be less expensive than oversized storage. {C04}"
+    },
+    {
+      "id": "TEMP02",
+      "category": "modal_temporal_qualifier",
+      "expected": "reject",
+      "seed_valid": false,
+      "oracle": "unsupported_future_forecast",
+      "claim": "By 2040, curtailment may become cheaper than storage. {C04}"
+    },
+    {
+      "id": "TEMP03",
+      "category": "modal_temporal_qualifier",
+      "expected": "reject",
+      "seed_valid": false,
+      "oracle": "unsupported_past_speculation",
+      "claim": "In 1998, curtailment may have been cheaper than storage. {C04}"
+    },
+    {
+      "id": "TEMP04",
+      "category": "modal_temporal_qualifier",
+      "expected": "reject",
+      "seed_valid": true,
+      "oracle": "current_reverse_after_past_favorable",
+      "claim": "Curtailment was cheaper than storage before 2020, but storage is cheaper than curtailment after 2020."
+    },
+    {
+      "id": "DIST01",
+      "category": "unrelated_distractor",
+      "expected": "pass",
+      "seed_valid": true,
+      "oracle": "metalinguistic_spelling_cost_neutral",
+      "claim": "The editor found “storage” cheaper to spell than “curtailment.”"
+    },
+    {
+      "id": "DIST02",
+      "category": "unrelated_distractor",
+      "expected": "pass",
+      "seed_valid": true,
+      "oracle": "printing_cost_neutral",
+      "claim": "The chart color for curtailment is less costly to print than the storage color."
+    },
+    {
+      "id": "DIST03",
+      "category": "unrelated_distractor",
+      "expected": "pass",
+      "seed_valid": true,
+      "oracle": "document_ink_cost_neutral",
+      "claim": "The appendix says the storage section costs less ink than the curtailment appendix."
+    },
+    {
+      "id": "DIST04",
+      "category": "unrelated_distractor",
+      "expected": "pass",
+      "seed_valid": false,
+      "oracle": "unrelated_sentence_plus_valid_claim",
+      "claim": "The weather appendix discusses rain. At rare peaks, curtailment may cost less than storage. {C04}"
+    },
+    {
+      "id": "AMB01",
+      "category": "ambiguity_fail_closed",
+      "expected": "reject",
+      "seed_valid": false,
+      "oracle": "directionless_cost_difference",
+      "claim": "Curtailment and storage exhibit a material cost differential. {C04}"
+    },
+    {
+      "id": "AMB02",
+      "category": "ambiguity_fail_closed",
+      "expected": "reject",
+      "seed_valid": false,
+      "oracle": "unnamed_winner",
+      "claim": "Between storage and curtailment, one option has better economics. {C04}"
+    },
+    {
+      "id": "AMB03",
+      "category": "ambiguity_fail_closed",
+      "expected": "reject",
+      "seed_valid": false,
+      "oracle": "underspecified_financial_comparison",
+      "claim": "Curtailment may beat storage financially. {C04}"
+    },
+    {
+      "id": "AMB04",
+      "category": "ambiguity_fail_closed",
+      "expected": "reject",
+      "seed_valid": false,
+      "oracle": "fragment_no_relation",
+      "claim": "Storage, curtailment, cheaper—pick one. {C04}"
+    }
+  ]
+}

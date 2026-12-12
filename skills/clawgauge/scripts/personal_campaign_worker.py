@@ -18,6 +18,7 @@ from urllib.parse import urlparse
 
 from personal_campaign_config import validate_prepared_config
 from process_cleanup import terminate_process_tree
+from personal_campaign_telemetry import native_usage_summary
 
 PRODUCTION_PORT = 18789
 PRODUCTION_TOKEN_ENV_DENYLIST = frozenset(
@@ -285,39 +286,8 @@ async def run_harness(spec: dict[str, Any]) -> tuple[dict[str, Any], str]:
 
 
 def usage_summary(result: dict[str, Any]) -> dict[str, Any]:
-    """Report only nonzero native usage; serialized zero defaults have no provenance."""
-    mapping = {
-        "input_tokens": "overall_input_tokens",
-        "output_tokens": "overall_output_tokens",
-        "reasoning_tokens": "overall_reasoning_tokens",
-        "total_tokens": "overall_total_tokens",
-    }
-    totals: dict[str, int | float | None] = {
-        "input_tokens": None,
-        "output_tokens": None,
-        "reasoning_tokens": None,
-        "cache_read_tokens": None,
-        "cache_write_tokens": None,
-        "total_tokens": None,
-        "cost_usd": None,
-        "estimated_cost_usd": None,
-    }
-    observed_fields: list[str] = []
-    for target, source in mapping.items():
-        value = result.get(source)
-        if isinstance(value, (int, float)) and value > 0:
-            totals[target] = int(value)
-            observed_fields.append(target)
-    estimated_cost = result.get("overall_cost_usd")
-    if isinstance(estimated_cost, (int, float)) and estimated_cost > 0:
-        totals["estimated_cost_usd"] = float(estimated_cost)
-    return {
-        "status": "partial" if observed_fields else "n/a",
-        "provenance": "native-nonzero-aggregate" if observed_fields else "unavailable",
-        "observed_fields": observed_fields,
-        "cost_basis": "estimate-not-billed-actual" if totals["estimated_cost_usd"] is not None else "n/a",
-        **totals,
-    }
+    """Content-free native counters; unproven serialized zeros remain null."""
+    return native_usage_summary(result)
 
 
 def write_json(path: Path, value: Any) -> None:
@@ -381,6 +351,7 @@ def main() -> int:
                 "memo_env_at_harness_entry": memo_env,
                 "task_fingerprint": spec["task_fingerprint"],
                 "cell_sha256": spec["cell_sha256"],
+                "cell_id": spec["cell_sha256"],
                 "native_result": str(paths["output_path"]),
                 "native_result_sha256": native_result_sha256,
                 "requested_route": {
@@ -392,6 +363,8 @@ def main() -> int:
                 "effective_route_proof": "verified" if not missing else "unavailable",
                 "missing_effective_route_proof": missing,
                 "claim_scope": "requested-route-screening" if missing else "strict-decision-grade",
+                "telemetry_valid": True,
+                "completion": "complete",
                 "usage": usage_summary(result),
             },
         )
