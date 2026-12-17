@@ -53,8 +53,8 @@ mentions alone establish neither adoption nor supersession.
 
 For a credible collision while both branches are open:
 
-1. Choose where a contribution most improves the shared outcome: our branch or the existing alternative. Identify a concrete missing test, compatibility check, documentation correction, or proof gap; do not manufacture work merely to earn credit.
-2. Contribute that bounded help to the selected candidate when authorized. Do not grow a diagnostic or docs patch into a competing implementation just to keep our PR alive; maintainer-owned product/privacy decisions remain theirs.
+1. Identify the strongest missing evidence, test, or root-cause repair on our branch.
+2. Add that improvement when it is safe, relevant, and material to the candidate. Maintainer-owned product/privacy decisions remain theirs.
 3. Update our PR body with current-head evidence and related-work links.
 4. Cross-link the root-cause cluster once when doing so adds facts, proof, or provenance.
 5. Request re-review on our PR only after its body and evidence are current.
