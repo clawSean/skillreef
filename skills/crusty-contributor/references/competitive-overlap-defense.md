@@ -35,16 +35,37 @@ Keep the ranking private. Record:
 
 Rank branches by maintainer usefulness, not authorship: correctness, scope, convention fit, proof, currentness, and ease of landing.
 
+### Compare outcomes, not patch size
+
+Prefer the narrowest existing owner that prevents the invalid state or restores
+the capability over a patch that only explains the resulting failure. Trace the
+producer, admission boundary, and supported cases before choosing; a larger
+rewrite is not inherently a root-cause fix. Diagnostics and docs remain useful
+when they cover an independent supported case or provide a safe interim outcome.
+
+When upstream changes the prerequisite or removes the failing path, recheck the
+original reproduction on current main. Freeze obsolete work only when the
+demonstrated gap is covered and no supported residual case remains evidenced;
+do not preserve it for hypothetical future failures. Credits, shared files, and
+mentions alone establish neither adoption nor supersession.
+
 ## 3. Respond within one monitoring cycle
 
 For a credible collision while both branches are open:
 
-1. Identify the strongest missing evidence or test on our branch.
-2. Add that evidence if it is safe, relevant, and can materially improve the candidate.
+1. Choose where a contribution most improves the shared outcome: our branch or the existing alternative. Identify a concrete missing test, compatibility check, documentation correction, or proof gap; do not manufacture work merely to earn credit.
+2. Contribute that bounded help to the selected candidate when authorized. Do not grow a diagnostic or docs patch into a competing implementation just to keep our PR alive; maintainer-owned product/privacy decisions remain theirs.
 3. Update our PR body with current-head evidence and related-work links.
 4. Cross-link the root-cause cluster once when doing so adds facts, proof, or provenance.
 5. Request re-review on our PR only after its body and evidence are current.
 6. Rebase only for conflicts, stale-risk, or an explicit request; do not churn the head merely to signal activity.
+
+An unmerged alternative does not erase a useful interim fix. Keep ours narrow
+and independently mergeable when it still improves current main, explain what
+it does not solve, and name the retirement trigger: verified landed coverage or
+an explicit maintainer consolidation decision. Inspect the final landed scope
+before recommending closure; an acknowledgement or an open replacement is not
+that proof.
 
 Do not maintain a branch for ego or commit count. If another branch has already landed or maintainers clearly selected it, freeze ours and report the outcome; the reviewer decides closure.
 
