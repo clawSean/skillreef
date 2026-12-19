@@ -171,6 +171,9 @@ config/startup/update behavior, auth/security, provider behavior, native apps,
 persistent state, or another surface whose real behavior affects review. Also
 load it whenever a reviewer, bot, label, or head change creates proof debt.
 
+For Telegram behavior, use [Telegram live proof and reviewer handoff](telegram-live-proof.md)
+to present contributor evidence and resolve official Test Server access early.
+
 Crusty retains public writes. Before create, ready, or a behavior-changing push,
 inspect the candidate-head packet and run `scripts/proof-publication-gate.sh`.
 Publish non-draft with an honest proof-debt disclosure when proof is planned,
